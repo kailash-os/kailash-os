@@ -125,7 +125,7 @@ def _pkgs_fallback_names(pkg_repo_dir):
 
 
 def matrix_entries_from_tool_rows(tools):
-    """§5.2 tool rows → sortable overlay package names (os#135 contract).
+    """§4.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#42-the-tool-manifest--the-single-source-of-truth> tool rows → sortable overlay package names (os#135 contract).
 
     Matrix entries are the overlay's buildable surface: bespoke rows
     contribute their `packaging.derivation` dir (`pkgs/<dir>/default.nix`
@@ -454,7 +454,7 @@ def self_test() -> None:
         raise AssertionError(
             "structured list entries stop the fallback with a ValueError"
         )
-    # 13. dict-row contract (§5.2 rows are dicts, KA-05.x): matrix entries
+    # 13. dict-row contract (§4.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#42-the-tool-manifest--the-single-source-of-truth> rows are dicts, KA-05.x): matrix entries
     # derive from bespoke rows' packaging.derivation — native rows are
     # nixpkgs-provided, not overlay buildables. RED probe of the dict
     # shape KA-05.2 lands (current code stringifies whole dicts).

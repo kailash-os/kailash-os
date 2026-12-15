@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# tools/gen-category-packages.py — the §4.5 category package-list generator
+# tools/gen-category-packages.py — the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category package-list generator
 # (KA-08.1/08.2, ko#105/#106).
 #
 # MIRROR PAIR: this generator lives in BOTH repos — kailash-packages
@@ -10,7 +10,7 @@
 # mirror-pair discipline as the sibling generator tools/gen-exp-wrap.py
 # (KA-19.1, ko#94).
 #
-# CONTRACT (§4.5; the manifest is the only hand-maintained registry):
+# CONTRACT (§3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>; the manifest is the only hand-maintained registry):
 # parses manifest/tools.yaml, selects a category's rows, and emits the
 # per-category package lists as Nix files to stdout:
 #
@@ -30,7 +30,7 @@
 #                                   "stale" handled by the per-tool
 #                                   override policy, not the generator's
 #                                   business (no o-0x rows at this pin)
-#   safety.level == "exp"         → NEVER in a package list (§11.2: the
+#   safety.level == "exp"         → NEVER in a package list (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>: the
 #                                   double-key gate owns exp routing) —
 #                                   the generator REFUSES (exit 1) if a
 #                                   category's exp rows would be needed
