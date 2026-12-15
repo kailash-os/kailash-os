@@ -1,5 +1,5 @@
-# Layer CLASSIC category modules (§4.2 fold + §4.5 contract). Each file is
-# one §4.5 category module: `options.kailash.layers.classic.categories.<id>`
+# Layer CLASSIC category modules (§3.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#32-the-kailash-os-repo-layout> fold + §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> contract). Each file is
+# one §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module: `options.kailash.layers.classic.categories.<id>`
 # composed config-only (the KA-09.1 spine declares the enable/packages
 # baseline members) — the exemplar first (KA-06.1, ko#96), the second
 # four off it (KA-06.2, ko#97), the C-3/C-10 + C-5/C-7 wave (KA-07.x).

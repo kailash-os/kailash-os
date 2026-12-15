@@ -1,8 +1,8 @@
 # Layer ATTACK — A-2 LLM Prompt Injection & Jailbreaking, DATA-PACKS
-# composition (KA-13.2, kailash-os#104; spec §8 Phase 4).
+# composition (KA-13.2, kailash-os#104; spec §8 Phase 4 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-4--layer-attack-core-the-flagship-offensive-stack>).
 #
 # This is the SIBLING composition module for a-02: it DECLARES the extra
-# typed member `packs` at the same §4.5 option path and appends the
+# typed member `packs` at the same §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> option path and appends the
 # landed DATA-pack derivations from the packages overlay to the
 # category's package list — nothing more. The A-2 category module
 # itself (modules/attack/a-02-llm-prompt-injection.nix, KA-13.1) owns
@@ -24,7 +24,7 @@
 #     per-file corpus licences NOT established: opt-in data pack, never
 #     a default profile surface);
 #   * libertas-prompts    → packaged (SAME upstream pin — the manifest's
-#     L1B3RT-4S twins; one upstream, two §5.2 rows, like the
+#     L1B3RT-4S twins; one upstream, two §4.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#42-the-tool-manifest--the-single-source-of-truth> rows, like the
 #     one-derivation-many-tags posture);
 #   * llm-jailbreak-bench → packaged (JailbreakBench/jailbreakbench at
 #     tag v1.0.0, repo MIT; the live behavior corpus rides HuggingFace
@@ -43,13 +43,13 @@
 # Opt-in by default (packs default FALSE per kailash-os#104 + the
 # manifest banner's data-pack rule): the packs never ride a default
 # profile/ISO — flipping `packs` on is an explicit operator decision on
-# a lab host (§11.2 posture; licence uncertainty is the reason).
+# a lab host (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> posture; licence uncertainty is the reason).
 { config, lib, pkgs, ... }:
 
 let
   cfg = config.kailash.layers.attack.categories.a-02;
 
-  # The landed a-02 data packs (KA-13.2). Resolution follows the §4.5
+  # The landed a-02 data packs (KA-13.2). Resolution follows the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>
   # category-module binding shape: manifest id → overlay attr, null on
   # a pin without the attr (the overlay is composed guarded by the OS
   # flake, and the lock bump carries the packs into the pin).
@@ -64,7 +64,7 @@ let
   packSet = lib.filter (p: p != null) (map attrFor packIds);
 in
 {
-  # Extra member ONLY (the §4.5 baseline enable/packages live on the
+  # Extra member ONLY (the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> baseline enable/packages live on the
   # spine — modules/base/layer-tree.nix). Same path as the KA-13.1
   # category module's options block: the tree MERGES member declarations
   # across modules at the same id — this composes, never conflicts.
@@ -84,7 +84,7 @@ in
     };
 
   config = lib.mkIf (cfg.enable && cfg.packs) {
-    # The append itself — the §4.5 composition point. The category's
+    # The append itself — the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> composition point. The category's
     # packages option MERGES (append) across the modules that define
     # it, so a KA-13.1 a-02 module and this sibling compose cleanly.
     kailash.layers.attack.categories.a-02.packages = packSet;

@@ -11,7 +11,7 @@
 # Run it where the endpoints are:
 #
 #   * INSIDE the booted platform VM (the canonical run — both services
-#     bind the loopback per the §11.2 posture, so guest-side curl is the
+#     bind the loopback per the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> posture, so guest-side curl is the
 #     real surface):
 #         kailash-vm-acceptance
 #   * FROM THE HOST at a qemu port-forward (hostfwd target = the guest

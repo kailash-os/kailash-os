@@ -1,4 +1,4 @@
-# The PLATFORM profile (KA-08.5, kailash-os#109; spec §8 Phase 3 — "the
+# The PLATFORM profile (KA-08.5, kailash-os#109; spec §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base> — "the
 # parent's acceptance run: platform-profile VM boots, working ollama (tiny
 # model completes a prompt), MLflow reachable on :5000").
 #
@@ -9,7 +9,7 @@
 # the acceptance is about the TWO services, not breadth.
 #
 # Services on this profile (the ko#105/#112 pair — both loopback-bound
-# by their module defaults, §11.2):
+# by their module defaults, §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>):
 #
 #   ollama — services.ollama, 127.0.0.1:11434 (the o-04 module
 #            hard-enables the service with its category switch and
@@ -32,13 +32,13 @@
 # QEMU-primary decision names a per-profile image surface (Wave-6-first;
 # images/ISOs are the images-wave items, never this acceptance). The
 # check leg (o-05-platform-services — the SAME-eval pattern of every
-# §4.5 leg) asserts the composition: both services ON, both loopback,
+# §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> leg) asserts the composition: both services ON, both loopback,
 # :11434/:5000, MLflow's systemd unit wired, and the webui sub-toggle
 # OFF here (an engines-only platform host — the open-webui↔ollama
 # pairing stays with redteam-ai, which carries ko#112).
 #
 # KA-23 (kailash-os#23): the MLflow-attack acceptance pair joins this
-# profile — the §8.2 pairing-thesis acceptance (boot-wait + the two
+# profile — the §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness> pairing-thesis acceptance (boot-wait + the two
 # probe pair: the unauth experiments/search + the unauth
 # artefact listing) rides TOOLS/vM-INTEGRATION (the same pending-vm
 # record discipline as its parent acceptance).
@@ -55,7 +55,7 @@
 
   networking.hostName = lib.mkForce "kailash-platform";
 
-  # The acceptance categories (the §4.5 category switches ARE the
+  # The acceptance categories (the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category switches ARE the
   # opt-in; FALSE defaults stay on the CORE floor untouched):
   kailash.layers.ops.categories.o-01.enable = lib.mkDefault true;
 
@@ -82,9 +82,9 @@
   # redteam-ai — ko#112's reachability item).
   kailash.layers.ops.categories.o-04.webui.enable = lib.mkDefault false;
 
-  # ---- the §8.2 MLflow-attack acceptance harness (KA-23) ----------------
+  # ---- the §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness> MLflow-attack acceptance harness (KA-23) ----------------
   # On the VM's PATH for the in-guest canonical run: the probe pair
-  # rides the booted tracking surface (the same §11.2-postured,
+  # rides the booted tracking surface (the same §9.2-postured <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>,
   # unauthenticated MLflow API this host exposes — the acceptance
   # pairing, not a new service).
   environment.systemPackages = [

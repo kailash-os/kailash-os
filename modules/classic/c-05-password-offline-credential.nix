@@ -1,11 +1,11 @@
-# Layer CLASSIC — C-5 Password & Offline-Credential (KA-07.2, ko#100; §4.5).
+# Layer CLASSIC — C-5 Password & Offline-Credential (KA-07.2, ko#100; §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
 # DESIGN — the ko#100 pick:
 #   * C-5 installs the manifest's offline-credential tool set: the
 #     hash-cracking flagship pair (hashcat, the John suite incl. the
 #     johnny GUI), hash-type identification (hashid, hash-identifier),
 #     and the word-mangling/gen helpers. Online brute-forcing against
-#     live services stays OUT (§3.7; the manifest c-05 notes) — the
+#     live services stays OUT (§2.7 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#27-deliberate-exclusions>; the manifest c-05 notes) — the
 #     census carries no live-service cracker in this category.
 #   * wordlists are ABSENT from this module's install set. The manifest's
 #     single data row (seclists, status:data) is excluded by the
@@ -62,7 +62,7 @@ in
     # generator's excluded list, the data-pack lane).
     kailash.layers.classic.categories.c-05.packages = installSet;
 
-    # The §4.5 install config: nothing on PATH until the category switch
+    # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> install config: nothing on PATH until the category switch
     # is ON — opt-in by default. Every row is a manifest safe-level tool;
     # exp-class rows are absent from the tree by construction (the
     # lab-mode gate owns that surface).

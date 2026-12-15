@@ -1,6 +1,6 @@
 # Layer DEFENCE — D-4 Model Provenance, Signing & Trust (KA-24, os#24;
-# spec §3.5, §9 Phase 6 — the cosign/sigstore/modelsign/cdxgen AI-BOM
-# flow). The §4.5 category module — config-only mount on the typed
+# spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>, §8 Phase 6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-6--layer-defence> — the cosign/sigstore/modelsign/cdxgen AI-BOM
+# flow). The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module — config-only mount on the typed
 # spine (enable + packages at kailash.layers.defence.categories.d-04),
 # the KA-13.1 exemplar shape.
 #

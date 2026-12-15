@@ -1,5 +1,5 @@
-# Layer OPS — O-7 Agent & MCP Operability (KA-25, os#25; spec §2.5,
-# §9 Phase 3, §11.2). The §4.5 category module — config-only mount on
+# Layer OPS — O-7 Agent & MCP Operability (KA-25, os#25; spec §2.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#25-layer-ops--platform-7-categories>,
+# §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base>, §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>). The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module — config-only mount on
 # the typed spine (modules/base/layer-tree.nix declares enable +
 # packages at kailash.layers.ops.categories.o-07), the D-layer shape
 # (KA-24 exemplar modules/defence/d-01-runtime-defence.nix).
@@ -13,7 +13,7 @@
 #     2026-10-14: the pre-purge lab-pack + deliverable rows were
 #     phantom-upstream — claimed kailash-os upstream repos never
 #     created — removed by the audit; names in the registry,
-#     kailash-os#210). §11.2: exp rows
+#     kailash-os#210). §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>: exp rows
 #     NEVER enter an install set — the lab-mode double-key gate owns
 #     exp routing. The landed bespoke exp faces (kailash-mcp,
 #     hexstrike-ai, mcp-kali-server — from the packages overlay at this
@@ -25,7 +25,7 @@
 #     ON TOP; a grant never bypasses the gate.
 #   * mcp-inspector is the ONE safe row (dogfood duty — the CI loop
 #     runs the A-3 scanner suite against kailash-mcp): resolves into
-#     the ordinary §4.5 package-list surface (mkIf enable).
+#     the ordinary §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> package-list surface (mkIf enable).
 #   * (os#210 purge) the pre-purge lab-pack DATA rows and the two
 #     deliverable rows
 #     manifest-bespoke DELIVERABLE rows — all four phantom-upstream
@@ -57,12 +57,12 @@ let
   # below, the safe face rides the install set.
   overlay = id: pkgs."${id}" or null;
 
-  # Landed bespoke exp faces → the §11.2 gate (kailash.safety.-
+  # Landed bespoke exp faces → the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> gate (kailash.safety.-
   # extraTools wraps each; the wrapped form installs instead).
   expFaces = lib.filter (p: p != null)
     (map overlay [ "hexstrike-ai" "mcp-kali-server" "kailash-mcp" ]);
 
-  # The safe dogfood face → the §4.5 package-list surface.
+  # The safe dogfood face → the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> package-list surface.
   safeFaces = lib.filter (p: p != null) (map overlay [ "mcp-inspector" ]);
 
   installSet = safeFaces;
@@ -80,7 +80,7 @@ in
     }
 
     # The exp routing: the landed faces ride kailash.safety.extraTools
-    # ONLY when the category is enabled — the §4.5 opt-in contract
+    # ONLY when the category is enabled — the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> opt-in contract
     # extends to the gate-wrapped surface (no exp tooling on PATH of a
     # host that never enabled O-7 — even wrapped).
     (lib.mkIf cfg.enable {

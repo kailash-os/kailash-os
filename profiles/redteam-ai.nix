@@ -1,11 +1,11 @@
-# Layer ATTACK AI red-team profile (KA-17.1, os#114; spec §3.2, §3.3).
+# Layer ATTACK AI red-team profile (KA-17.1, os#114; spec §2.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#22-layer-classic--software-only-10-categories-141-tool-slots--the-opt-in-c-7-sdr-pack>, §2.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#23-layer-attack--offensive-ai-8-categories>).
 #
 # Composition: the CORE substrate floor (modules tree, bootable-VM floor)
 # + Layer ATTACK's eight category modules + O-4 (Local LLM & Inference
 # Labs) — the pairing-thesis workstation: offensive-AI tooling with its
 # local inference target on the same host.
 #
-# Option tree note: the per-category option tree from the §4.5 module
+# Option tree note: the per-category option tree from the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> module
 # contract does not exist yet (category modules land with Wave-5 module
 # wiring). The tree today is flat — `kailash.layers.attack.enable = true`
 #

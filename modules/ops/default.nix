@@ -1,7 +1,7 @@
-# The Layer OPS fold (§4.2). Category modules land per their wave items;
+# The Layer OPS fold (§3.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#32-the-kailash-os-repo-layout>). Category modules land per their wave items;
 # this fold imports them all — every category option defaults OFF, so the
 # CORE substrate (profiles/minimal.nix) installs nothing from OPS until a
-# profile or host opts in (the §4.5 opt-in-by-default contract).
+# profile or host opts in (the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> opt-in-by-default contract).
 #
 # KA-09.1 (ko#110): the O-3 vector stores & retrieval module (typed
 # backends mixin + the chromadb/qdrant/pgvector service wiring).
@@ -10,16 +10,16 @@
 # stack native rows + the bespoke overlay rows) + the mlflow SERVICE
 # module (the pairing-thesis target — enable defaults false, loopback
 # bind default, the lab-default unauth binding documented never
-# defaulted — spec §8 Phase 3).
+# defaulted — spec §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base>).
 #
 # KA-09.4 (ko#113): the O-6 Docs & Authoring category module (the
 # publishing/authoring stack; texlive-full stays the opt-in data row,
 # dradis/pwndoc-ng the module rows — both never in the install set).
 #
 # KA-25 (os#25): the O-7 Agent & MCP Operability category module — the
-# exp faces route through the §11.2 lab-mode gate (kailash.safety.-
+# exp faces route through the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> lab-mode gate (kailash.safety.-
 # extraTools; the FIRST category module wiring exp rows at the
-# category level), mcp-inspector rides the §4.5 package-list surface,
+# category level), mcp-inspector rides the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> package-list surface,
 # and the capability-grants posture (modules/base/agent-grants.nix)
 # scopes agent actions on top (a grant never bypasses the gate).
 { lib, ... }: {

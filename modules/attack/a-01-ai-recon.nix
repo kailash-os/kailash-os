@@ -1,6 +1,6 @@
-# Layer ATTACK — A-1 AI Recon (KA-13.1, ko#103; spec §3.5, §3.3).
+# Layer ATTACK — A-1 AI Recon (KA-13.1, ko#103; spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>, §2.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#23-layer-attack--offensive-ai-8-categories>).
 #
-# The §4.5 category module for the ATTACK layer's first flagged
+# The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module for the ATTACK layer's first flagged
 # category — the same mount the exemplar
 # modules/classic/c-01-information-gathering.nix defines: spine-owned
 # typed surface (modules/base/layer-tree.nix declares enable + packages
@@ -8,7 +8,7 @@
 # mount, `mkIf enable` installs (opt-in by default — nothing on PATH
 # until the category switch is ON).
 #
-# SAFETY (§11.2 posture; os#210 purge update 2026-10-14): four of the
+# SAFETY (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> posture; os#210 purge update 2026-10-14): four of the
 # five pre-purge A-1 rows claimed kailash-os upstream repos that were
 # never created — the os#210 audit removed them as phantom rows; the
 # aspirational names live in the registry (kailash-os#210) and return
@@ -16,7 +16,7 @@
 # The category keeps ONE real row:
 #   trufflehog → "safe" (the secret scanner; NATIVE, binds the top-level
 #     nixpkgs attr; its SECONDARY is c-08-exploitation-post-exploitation
-#     — the a-01 primary owns this install, §4.5 no-duplicate-install
+#     — the a-01 primary owns this install, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> no-duplicate-install
 #     rule).
 #
 # The garak VM proof (`garak --list-probes` in the VM) is KA-13.2's

@@ -1,4 +1,4 @@
-# The flat layers option tree (KA-17.1, os#114; spec §3.5).
+# The flat layers option tree (KA-17.1, os#114; spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
 #   kailash.layers.<layer>.enable          — layer-level switch
 #   kailash.layers.<layer>.categories.<id> — typed per-category entries
@@ -15,14 +15,14 @@
 # shape: its submodule-with-freeform variant was superseded by this
 # per-id declared tree — the two lanes' eval contracts converge here.)
 #
-# The declared ids are the manifest's §3.6 census (manifest/categories.yaml,
+# The declared ids are the manifest's §2.6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census> census (manifest/categories.yaml,
 # single home of the id facts — the list mirrors the category ids, never
 # invents one); an id typed nowhere and set by a profile fails eval loudly
 # (the merge machinery's `does not exist`), which is the honesty posture
 # this contract buys: no silent freeform absorption.
 #
 # The enable switch defaults per layer; packages defaults empty — the
-# category install sets ride the §4.5 module config (mkIf installs), so
+# category install sets ride the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> module config (mkIf installs), so
 # the floor here stays a no-op config.
 { lib, ... }:
 
@@ -34,7 +34,7 @@ let
     "ops"
   ];
 
-  # The §3.6 category census, per layer, in manifest id order — the typed
+  # The §2.6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census> category census, per layer, in manifest id order — the typed
   # surface every category module joins. The tree keys categories by the
   # SHORT manifest id (o-04), the form profiles and the flake checks
   # address (flake.nix kailash-redteam-ai-options); the long manifest id
@@ -48,7 +48,7 @@ let
     ops = [ "o-01" "o-02" "o-03" "o-04" "o-05" "o-06" "o-07" ];
   };
 
-  # One typed entry per id: enable + packages (the §4.5 baseline members
+  # One typed entry per id: enable + packages (the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> baseline members
   # every category shares; per-category modules mixin their own members at
   # the same sugar path).
   categoryEntry = {
@@ -56,7 +56,7 @@ let
       type = lib.types.bool;
       default = false;
       description = ''
-        The §4.5 category switch — the category module's mkIf config
+        The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category switch — the category module's mkIf config
         installs the category surface when this is true.
       '';
     };
@@ -64,7 +64,7 @@ let
       type = lib.types.listOf lib.types.package;
       default = [ ];
       description = ''
-        The category's package list. The §4.5 category-module config
+        The category's package list. The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category-module config
         (mkIf enable) installs it; hosts compose here (append; never
         redefine).
       '';
@@ -79,7 +79,7 @@ in
       default = false;
       description = ''
         Enable Layer ${lib.toUpper layer} tooling on this host. The flat
-        spine of the §4.5 option tree — per-category modules attach under
+        spine of the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> option tree — per-category modules attach under
         categories.<id> on the same path.
       '';
     };

@@ -1,10 +1,10 @@
-# Layer CLASSIC — C-3 Web Application Assessment (KA-07.1, ko#99; spec §3.5).
+# Layer CLASSIC — C-3 Web Application Assessment (KA-07.1, ko#99; spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
-# The tenth §4.5 category module — the exemplar's shape (c-01, KA-06.1;
+# The tenth §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module — the exemplar's shape (c-01, KA-06.1;
 # c-06's namedDrops extension) on the tenth manifest category: the typed
 # spine (modules/base/layer-tree.nix) owns enable + packages at
 # kailash.layers.classic.categories.c-03 (the SHORT manifest id — the
-# tree keys categories by the §3.6 census ids; the module FILE keeps the
+# tree keys categories by the §2.6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census> census ids; the module FILE keeps the
 # manifest's long id); this module is a CONFIG-ONLY mount of the
 # manifest-driven install set; mkIf enable installs (opt-in by default).
 #
@@ -78,7 +78,7 @@ in
     # overlay-pending drops via the guard).
     kailash.layers.classic.categories.c-03.packages = installSet;
 
-    # The §4.5 install config: nothing on PATH until the category switch
+    # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> install config: nothing on PATH until the category switch
     # is ON — opt-in by default.
     environment.systemPackages = lib.mkIf cfg.enable cfg.packages;
   };

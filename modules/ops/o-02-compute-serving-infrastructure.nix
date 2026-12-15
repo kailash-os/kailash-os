@@ -1,10 +1,10 @@
 # Layer OPS — O-2 Compute & Serving Infrastructure (KA-08.2, ko#106; plan
-# §3.5, §9 Phase 3). The §4.5 category module, config-only on the §3.6 typed
+# §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>, §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base>). The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module, config-only on the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> typed
 # spine (modules/base/layer-tree.nix — the per-id option-decl tree; the
 # same mount the exemplar modules/classic/c-01-information-gathering.nix
 # defines). The spine owns enable + packages at
 # kailash.layers.ops.categories.o-02 (the SHORT manifest id — the tree
-# keys categories by the §3.6 census ids; the module FILE keeps the
+# keys categories by the §2.6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census> census ids; the module FILE keeps the
 # manifest's long id); this module declares only its EXTRA sibling members
 # via the bare-tree sibling pattern (the same shape the O-3 backends mixin
 # uses) and consumes the spine members:
@@ -16,8 +16,8 @@
 #              stacks (tgi, torchserve, kserve, ray, triton) are manifest
 #              module rows — they NEVER enter this package set; their
 #              service modules own them. ollama/llama.cpp ride the O-4
-#              category (their manifest primary — §4.5 cross-refs). Nothing
-#              installs until enabled (§4.5 opt-in by default).
+#              category (their manifest primary — §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> cross-refs). Nothing
+#              installs until enabled (§3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> opt-in by default).
 #   packages — the generated, manifest-driven install set (config-assigned
 #              below; hosts compose/append on the spine option — never
 #              redefine).
@@ -32,7 +32,7 @@
 #              the docker-socket compatibility the docker-backed lab
 #              tooling expects; the ko#111 Shape-3 substrate).
 #
-# Routing contracts (same shape as the O-1 module, §4.5):
+# Routing contracts (same shape as the O-1 module, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>):
 #   * module-status rows (tgi, torchserve, kserve, ray,
 #     triton-inference-server) NEVER reach a package list — the row's own
 #     service modules own them (their wave items land those modules;
@@ -41,8 +41,8 @@
 #   * ollama + llama.cpp are NOT here: their manifest PRIMARY is
 #     o-04-local-llm-inference-labs (this category is a secondary tag —
 #     cross-references resolve via secondary tags, never duplicate
-#     installs, §4.5); the packages land with the O-4 wave item.
-#   * safety.level == "exp" rows would NEVER land here (§11.2 double-key
+#     installs, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>); the packages land with the O-4 wave item.
+#   * safety.level == "exp" rows would NEVER land here (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> double-key
 #     gate; no o-02 row is exp at this pin).
 #
 # DATA CONTRACT: same as the O-1 module (generated manifest-driven
@@ -59,7 +59,7 @@ let
       inherit lib;
     }).o-02-compute-serving-infrastructure;
 
-  # Resolver, §4.5: every attr path ?-guarded (green eval at revisions
+  # Resolver, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>: every attr path ?-guarded (green eval at revisions
   # where the overlay is absent or a native attr moves).
   resolveNative = path:
     if lib.attrByPath path null pkgs != null then [ (lib.getAttrFromPath path pkgs) ] else [ ];
@@ -77,7 +77,7 @@ let
     (map resolveNative generated.native ++ map resolveBespoke generated.bespoke);
 in
 {
-  # EXTRA sibling members only (KA-08.2). enable + packages are the §4.5
+  # EXTRA sibling members only (KA-08.2). enable + packages are the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>
   # baseline members the layer tree declares (modules/base/layer-tree.nix);
   # mkIf cfg.enable drives the install + the substrate toggles below.
   options.kailash.layers.ops.categories.o-02 = {
@@ -89,7 +89,7 @@ in
           Stand up the k3s server (single-node lab default — role
           "server", upstream default) through the UPSTREAM services.k3s
           module — never a first-party server derivation here. Default
-          OFF (the §11.2 no-auto-start posture: nothing listens until the
+          OFF (the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> no-auto-start posture: nothing listens until the
           operator declares it).
         '';
       };
@@ -125,7 +125,7 @@ in
     # generator + drift check own the regeneration).
     kailash.layers.ops.categories.o-02.packages = installSet;
 
-    # The §4.5 install config: nothing on PATH until the category switch
+    # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> install config: nothing on PATH until the category switch
     # is ON — opt-in by default.
     environment.systemPackages = lib.mkIf cfg.enable cfg.packages;
 

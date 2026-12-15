@@ -1,12 +1,12 @@
 # Layer ATTACK — A-5 Model Extraction, Inversion & MIA (KA-23,
-# kailash-os#23; spec §3.5, §9 Phase 5). The §4.5 category module — the
+# kailash-os#23; spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>, §8 Phase 5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-5--layer-attack-long-tail>). The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module — the
 # same config-only mount as the a-03/a-04 exemplars: spine-owned typed
 # surface (enable + packages live on
 # kailash.layers.attack.categories.a-05, declared by
 # modules/base/layer-tree.nix), `mkIf enable` installs (opt-in by
 # default — nothing on PATH until the category switch is ON).
 #
-# SAFETY (§11.2 posture, read from the generator's ledger — the manifest
+# SAFETY (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> posture, read from the generator's ledger — the manifest
 # is the single home of the facts): no exp rows and no data rows in this
 # category (the ledger's `exp` key is absent, `excluded` is empty); all
 # eight rows are package-list surfaces.
@@ -39,7 +39,7 @@ let
     .categories.a-05-model-extraction-inversion;
 
   # No non-bare bindings at this pin: all eight rows keep the bare
-  # guard (the overlay attrs are the ids per §5.5 auto-call; the
+  # guard (the overlay attrs are the ids per §4.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#45-overlay-composition-the-packages-flakes-outputs> auto-call; the
   # derivation-pending drops resolve null here and return with their
   # lanes). Resolved set at the current lock: art, counterfit.
   attrFor = id: pkgs."${id}" or null;

@@ -4,7 +4,7 @@
 Usage: kai-grant check <holder> <action> [<tool-id>]
        action ∈ {read, exec, service-start}
 
-Posture (spec §9.2 KA-25 v1):
+Posture (spec §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> KA-25 v1):
   * read            — the unsupervised-agent floor; always allowed for
                       EXISTING holders (a grants file with no such
                       holder denies even reads — the holder IS the grant);
@@ -72,7 +72,7 @@ def _load():
 
 
 def _tool_category(tool_id):
-    # The §7.3 loader contract: resolve the tool's primary category
+    # The §6.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#63-the-manifest-baked-path-the-drift-killer> loader contract: resolve the tool's primary category
     # from the pinned manifest. Absent env/unreadable — None (tool-id
     # scope only).
     path = os.environ.get("KAILASH_MANIFEST")

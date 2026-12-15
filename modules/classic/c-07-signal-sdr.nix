@@ -1,4 +1,4 @@
-# Layer CLASSIC — C-7 Signal & SDR Processing (KA-07.2, ko#100; §4.5).
+# Layer CLASSIC — C-7 Signal & SDR Processing (KA-07.2, ko#100; §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
 # DECISION (KA-07.2, recorded here per the manifest note) — C-7 ships as
 # the kailash-data.sdr-tools OPT-IN DATA PACK, not as a category module
@@ -6,7 +6,7 @@
 #
 #   1. The manifest types c-07 as kind:data-pack, opt_in:true
 #      (manifest/categories.yaml: "the sole radio-adjacent concession
-#      (§4.1); category of record but opt-in data-pack — never on
+#      (§3.6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#36-design-decisions-logged>); category of record but opt-in data-pack — never on
 #      default profiles/ISOs (D7)"). Of its six rows, five are
 #      status:data (gnuradio, gqrx, hackrf-tools, sox, librosa) and the
 #      generator EXCLUDES every data row from category install sets —
@@ -36,8 +36,8 @@
 #      for the pack goes through its own opt-in lane, never a profile
 #      flip here.
 #
-# The §4.5 contract note: a category module that declares nothing is a
-# valid §4.5 citizen — the spine owns the typed enable/packages entry;
+# The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> contract note: a category module that declares nothing is a
+# valid §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> citizen — the spine owns the typed enable/packages entry;
 # this stub exists so the category of record has a module FILE (per the
 # manifest census, layer-tree's typed id list) and so the opt-in
 # posture is legible in-review, not implicit.

@@ -1,9 +1,9 @@
 # Layer OPS — O-5 AI Engineering SDKs & Dev Environment (KA-08.3, os#107;
-# spec §2.5, §9 Phase 3). The §4.5 category module, config-only on the
-# §3.6 typed spine (modules/base/layer-tree.nix — the per-id option-decl
+# spec §2.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#25-layer-ops--platform-7-categories>, §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base>). The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module, config-only on the
+# §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> typed spine (modules/base/layer-tree.nix — the per-id option-decl
 # tree; the same mount every Wave-5/6 category module copies). The spine
 # owns enable + packages at kailash.layers.ops.categories.o-05 (the SHORT
-# manifest id — the tree keys categories by the §3.6 census ids; the
+# manifest id — the tree keys categories by the §2.6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census> census ids; the
 # module FILE keeps the manifest's long id); this module declares NOTHING
 # (no extra member) and consumes the spine members:
 #
@@ -15,7 +15,7 @@
 #              onnxruntime, transformers, datasets, peft, trl) and the dev
 #              environment (vscode, neovim, uv, ruff, mypy, the python313
 #              interpreter, python-lsp-server, quarto). Nothing installs
-#              until enabled (§4.5 opt-in by default).
+#              until enabled (§3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> opt-in by default).
 #   packages — the generated, manifest-driven install set (config-assigned
 #              below; hosts compose/append on the spine option — never
 #              redefine).
@@ -28,12 +28,12 @@
 #   * pytorch's Shape-4 CUDA variant (pkgs/torch-nvidia, kailash-os#108)
 #     is NEVER in the install set — the explicit -nvidia variant is
 #     pulled only by labelled jobs; the row installed here is the
-#     non-GPU default torch (cudaSupport = false, the §5.3 Shape 4
+#     non-GPU default torch (cudaSupport = false, the §4.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#43-bespoke-derivations--the-patterns> Shape 4
 #     posture — never a global cudaSupport flip anywhere).
 #   * quarto (a manifest o-05 secondary) is a primary o-06 row and never
-#     duplicated from its secondary tag (§4.5: secondaries are
+#     duplicated from its secondary tag (§3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>: secondaries are
 #     cross-reference tags only).
-#   * safety.level == "exp" rows would NEVER land here (§11.2 double-key
+#   * safety.level == "exp" rows would NEVER land here (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> double-key
 #     gate; every o-05 row is safe at this pin).
 #
 # DATA CONTRACT: same as the O-1/O-6 modules (the committed emit under
@@ -93,7 +93,7 @@ let
       inherit lib;
     }).o-05-ai-engineering-sdks-dev-env;
 
-  # Resolver, §4.5: every attr path ?-guarded (green eval at revisions
+  # Resolver, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>: every attr path ?-guarded (green eval at revisions
   # where the overlay is absent or a native attr moves).
   resolveNative = path:
     if lib.attrByPath path null pkgs != null then [ (lib.getAttrFromPath path pkgs) ] else [ ];
@@ -117,7 +117,7 @@ in
     # is composed; the generator + drift check own the regeneration).
     kailash.layers.ops.categories.o-05.packages = installSet;
 
-    # The §4.5 install config: nothing on PATH until the category switch
+    # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> install config: nothing on PATH until the category switch
     # is ON — opt-in by default.
     environment.systemPackages = lib.mkIf cfg.enable cfg.packages;
   };

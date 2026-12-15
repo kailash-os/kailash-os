@@ -1,5 +1,5 @@
-# Agent capability grants v1 (KA-25, os#25; spec §2.5 O-7, §11.2 — the
-# "Agent capability grants" bullet). The §11.2 posture, as an option
+# Agent capability grants v1 (KA-25, os#25; spec §2.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#25-layer-ops--platform-7-categories> O-7, §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> — the
+# "Agent capability grants" bullet). The §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> posture, as an option
 # tree + a minted state file + a checker script:
 #
 #   * Autonomous operator sessions hold SHORT-LIVED HUMAN-MINTED grants
@@ -20,7 +20,7 @@
 # holders and installs `kai-grant` (modules/base/kai-grant-cli.py — the
 # checker: verify a holder+action against the minted state; the expiry
 # window enforced; the decision line logged). Grant-scoped tool
-# execution rides §11.2 unchanged: kai-grant NEVER bypasses the
+# execution rides §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> unchanged: kai-grant NEVER bypasses the
 # lab-mode double-key gate — the host key kailash.labMode and the
 # shell key KAILASH_LAB_MODE both remain required for exp tooling
 # regardless of any grant; a grant is one more door, not a key.
@@ -29,7 +29,7 @@
 # the packages overlay) consumes the same file through its env
 # contract; this module bakes the minted store path into the installed
 # kailash-mcp wrapper's KAILASH_GRANTS so the OS option tree and the
-# MCP server serve ONE grant truth (the §7.3 per-file bake shape the
+# MCP server serve ONE grant truth (the §6.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#63-the-manifest-baked-path-the-drift-killer> per-file bake shape the
 # manifest-bake established).
 {
   config, lib, pkgs, ... }:
@@ -116,7 +116,7 @@ in
             default = false;
             description = ''
               Whether the grant covers safety.level exp rows. NEVER a
-              gate bypass: exp execution ALSO requires the §11.2
+              gate bypass: exp execution ALSO requires the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>
               double-key (kailash.labMode + KAILASH_LAB_MODE) — the
               gate wraps the binary regardless of any grant.'';
           };
@@ -177,7 +177,7 @@ in
       # unlimited window; read-only holders may omit it).
       assertions = lib.mapAttrsToList (name: g: {
         assertion = (g.readOnlyOnly && !g.allowServiceStart) || g.notAfter != null;
-        message = "kailash.agentGrants.holders.${name}: the holder grants non-read scope but carries no notAfter — capability grants v1 are short-lived (spec §9.2); mint an expiry window.";
+        message = "kailash.agentGrants.holders.${name}: the holder grants non-read scope but carries no notAfter — capability grants v1 are short-lived (spec §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>); mint an expiry window.";
       }) cfg.holders;
 
       kailash.agentGrants.grantsReport = grantsJson;

@@ -1,5 +1,5 @@
-# Layer DEFENCE category modules (§4.2 fold + §4.5 contract). The full
-# D-1…D-7 set lands with KA-24 (os#24): one §4.5 category module per
+# Layer DEFENCE category modules (§3.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#32-the-kailash-os-repo-layout> fold + §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> contract). The full
+# D-1…D-7 set lands with KA-24 (os#24): one §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module per
 # manifest category — `options.kailash.layers.defence.categories.<id>`
 # composed config-only (the KA-09.1 typed spine declares the
 # enable/packages baseline members). New category modules join this

@@ -1,4 +1,4 @@
-# The §8.1 image-matrix budget table (KA-28, kailash-os#28).
+# The §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> image-matrix budget table (KA-28, kailash-os#28).
 #
 # Shape (per the ratified deliverable-shape decision, [kailash-os#132](https://github.com/kailash-os/kailash-os/issues/132)
 # — QEMU image PRIMARY, ISO secondary, desktop-carrying variants deferred):
@@ -6,26 +6,26 @@
 # one QEMU qcow2 target + one ISO target, EMITTED FROM THE SAME PROFILE EVAL
 # (one source, two formats — the decision's proposal-item-2 language).
 #
-# The budgets here are the spec §7.1 numbers, translated verbatim onto the
+# The budgets here are the spec §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> numbers, translated verbatim onto the
 # two shipped formats for the profiles that exist today:
 #
-#   * qemu-minimal    — the §8.1 `iso-standard` scope (the CORE substrate +
-#     NixOS floor; no desktop) on the PRIMARY format. §8.1 budget: ≤4 GB.
-#   * qemu-redteam-ai — the §8.1 `ova-redteam-ai` lab-VM scope on the
+#   * qemu-minimal    — the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> `iso-standard` scope (the CORE substrate +
+#     NixOS floor; no desktop) on the PRIMARY format. §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> budget: ≤4 GB.
+#   * qemu-redteam-ai — the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> `ova-redteam-ai` lab-VM scope on the
 #     PRIMARY format (the plan's OVA row becomes the QEMU qcow2; the
-#     `redteam-ai` profile is the §8.1 redteam profile). §8.1 budget: ≤8 GB.
-#   * qemu-full       — the §8.1 `iso-full` "kali-everything" live scope on
-#     the PRIMARY format. §8.1 budget: ≤10 GB.
-#   * qemu-headless-agent — the §8.1 `headless-agent` row (≤1.5 GB).
-#   * iso-minimal / iso-headless-agent — the §8.1 `iso-standard` /
-#     `headless-agent` ISO scopes with the SAME budgets (the §8.1
+#     `redteam-ai` profile is the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> redteam profile). §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> budget: ≤8 GB.
+#   * qemu-full       — the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> `iso-full` "kali-everything" live scope on
+#     the PRIMARY format. §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> budget: ≤10 GB.
+#   * qemu-headless-agent — the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> `headless-agent` row (≤1.5 GB).
+#   * iso-minimal / iso-headless-agent — the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> `iso-standard` /
+#     `headless-agent` ISO scopes with the SAME budgets (the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix>
 #     headless-agent row is ISO/VM dual-format; the iso-standard budget
 #     applies to the no-desktop substrate ISO).
 #   * iso-redteam-ai / iso-full — same scopes as their QEMU twins, same
-#     §8.1 budgets (8 GB / 10 GB): the decision ships one source in two
+#     §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> budgets (8 GB / 10 GB): the decision ships one source in two
 #     formats at the same scope.
 #
-# Excluded-by-construction posture (the §8.1 sentence + plan D7): the
+# Excluded-by-construction posture (the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> sentence + plan D7): the
 # C-7 SDR pack (kailash-data.sdr-tools, opt-in data pack; the five data
 # rows the generator excludes from c-07's installable) and the wordlists
 # pack (kailash-data.wordlists-mega; seclists rides the same opt-in lane)
@@ -108,7 +108,7 @@
     # The standing arch strategy (user, 2026-10-13): x86_64 builds HOSTED
     # (release-images.yml), aarch64 builds LOCALLY on the lane Mac
     # (tools/build-arm-images.sh — Apple Silicon runs the arm slice
-    # natively). Same profiles, same §8.1 budgets, same formats; the
+    # natively). Same profiles, same §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> budgets, same formats; the
     # system field routes the generator to the pinned arm nixpkgs.
     # GA ladder: arm rows ship from `2026.01.1` onward (the first
     # material re-cut) — alpha carries x86 only.
