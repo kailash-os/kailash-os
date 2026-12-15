@@ -2081,7 +2081,7 @@ PY
         # reads of the SAME pinned manifest must agree, and the
         # packaged CLI's `kailash search` must surface the row from the
         # secondary id (the pinned CLI source from the flake input, the
-        # §7.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#73-the-ci-pipeline-buildyml> env bake pointed at the pinned manifest):
+        # §6.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#63-the-manifest-baked-path-the-drift-killer> env bake pointed at the pinned manifest):
         #   * PyYAML read: exactly one trufflehog row, primary
         #     a-01-ai-recon, secondary_categories carries
         #     c-08-exploitation-post-exploitation;

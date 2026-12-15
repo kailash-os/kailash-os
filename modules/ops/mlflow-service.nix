@@ -6,7 +6,7 @@
 # documented, not defaulted"): an MLflow tracking server on
 # services.mlflow's postgres/sqlite backends has NO authentication layer —
 # an unauthenticated, lab-only surface (the pairing-thesis target an A-7
-# MLflow-exploit probe trains against, spec §4.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops> — the aspirational tool
+# MLflow-exploit probe trains against, spec §5.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops> — the aspirational tool
 # name rides the os#210 registry until built). The posture is a
 # DOCUMENTED opt-in, never a default:
 #
@@ -97,7 +97,7 @@ in
         THE DOCUMENTED LAB POSTURE (never defaulted — spec §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base>:
         "lab-default unauth documented, not defaulted"). The lab-exposed
         configuration an operator copies for the pairing-thesis lab (the
-        spec §4.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops> A-7 MLflow-exploit pairing; the aspirational probe tool
+        spec §5.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops> A-7 MLflow-exploit pairing; the aspirational probe tool
         rides the os#210 registry until built):
 
             services.kailash.mlflow = {
