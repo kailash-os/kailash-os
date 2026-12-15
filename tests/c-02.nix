@@ -1,4 +1,4 @@
-# VM smoke test — C-2 Vulnerability Analysis (KA-06.3, ko#98; spec §8 Phase 2).
+# VM smoke test — C-2 Vulnerability Analysis (KA-06.3, ko#98; spec §8 Phase 2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-2--layer-classic-all-10-classic-categories>).
 #
 # The booted-VM acceptance leg for the c-02 category module
 # (modules/classic/c-02-vulnerability-analysis.nix): kailash-full

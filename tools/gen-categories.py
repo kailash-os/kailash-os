@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# tools/gen-categories.py — the §4.5 category-package-list generator
-# (KA-06.1, ko#96; spec §3.5).
+# tools/gen-categories.py — the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category-package-list generator
+# (KA-06.1, ko#96; spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
 # The manifest (kailash-packages manifest/tools.yaml) is the ONLY
 # hand-maintained tool registry; this generator derives the per-category
-# id sets the §4.5 module contract composes
+# id sets the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> module contract composes
 # (`kailash.layers.<layer>.categories.<id>.packages`), never hand-edited:
 #
 #   * `installable` — ids a category module installs as packages
@@ -17,7 +17,7 @@
 #     (never on default profiles/ISOs — D7);
 #   * `exp` — (KA-22, ko#22) ids whose `safety.level == "exp"` rides an
 #     installable packaging.status: they LEAVE `installable` never to
-#     enter a package list from this artifact (§11.2: the double-key
+#     enter a package list from this artifact (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>: the double-key
 #     gate owns exp routing; the manifest row IS the routing record).
 #     The ledger exists so a category module / check leg can verify the
 #     routing both directions — an exp row present in `installable` is
@@ -31,7 +31,7 @@
 #     gen-categories` regenerates it; the OS repo's flake parity leg runs
 #     THIS file against the PINNED packages manifest and fails the build
 #     with drift lines when a packages-side merge moves the surface —
-#     the exp-parity drift-alarm shape, lifted to the §4.5 tree);
+#     the exp-parity drift-alarm shape, lifted to the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> tree);
 #   * the category modules read the committed artifact via
 #     builtins.fromJSON and check their binding tables against it.
 #
@@ -104,7 +104,7 @@ def emit_inputs(tools):
             continue
         entry["count"] += 1
         if (t.get("safety") or {}).get("level") == "exp" and st in INSTALLABLE:
-            # §11.2 (KA-22): an installable-status exp row NEVER rides
+            # §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> (KA-22): an installable-status exp row NEVER rides
             # `installable` — it lands in the category's own `exp` ledger
             # (the double-key gate owns the routing; the manifest row is
             # the routing record)
@@ -305,7 +305,7 @@ tools:
         doc = yaml.safe_load(fixture)
         got2 = emit_inputs([t for t in doc["tools"] if isinstance(t, dict)])
         assert got == got2, (got, got2)
-    # §11.2 exp routing (KA-22): an installable-status exp row leaves
+    # §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> exp routing (KA-22): an installable-status exp row leaves
     # `installable` into the category's own `exp` ledger, manifest order
     # kept; a data-status exp row stays ONLY in `excluded` (the two
     # ledger owners never double-record); a safe row is untouched.

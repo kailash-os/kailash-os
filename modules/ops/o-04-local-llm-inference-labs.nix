@@ -1,13 +1,13 @@
-# Layer OPS — O-4 Local LLM & Inference Labs (KA-09.3, ko#112; spec §3.5).
+# Layer OPS — O-4 Local LLM & Inference Labs (KA-09.3, ko#112; spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
-# The §4.5 category module, config-only on the §3.6 typed spine
+# The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module, config-only on the §2.6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census> typed spine
 # (modules/base/layer-tree.nix — the same mount as the O-1/O-2/O-3
 # category modules; the tree keys categories by the SHORT id o-04, the
 # form profiles and the flake checks address; this module FILE keeps
 # the manifest's long id). Consumes the spine members:
 #
 #   enable   — the category switch (spine default false; profiles opt
-#              in, §4.5 opt-in by default). O-4 Local LLM & Inference
+#              in, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> opt-in by default). O-4 Local LLM & Inference
 #              Labs: ollama (the PRIMARY home) + llama.cpp inference
 #              engines + open-webui chat UI. Nothing installs and
 #              nothing listens until the category switch is ON — every
@@ -35,7 +35,7 @@
 #   * services.ollama     — enable (mkEnableOption), host default
 #     "127.0.0.1" (loopback, the module re-states it as mkDefault so
 #     the posture is recorded HERE — a remote-facing move stays an
-#     explicit operator decision, §11.2), port 11434, home
+#     explicit operator decision, §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>), port 11434, home
 #     /var/lib/ollama, models ${home}/models, loadModels default [ ],
 #     openFirewall false; the acceleration option is REMOVED upstream
 #     (the package variants pkgs.ollama-cpu/-cuda/-rocm/-vulkan own it
@@ -110,7 +110,7 @@ let
       inherit lib;
     }).o-04-local-llm-inference-labs;
 
-  # Resolver, §4.5: every attr path ?-guarded (green eval at revisions
+  # Resolver, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>: every attr path ?-guarded (green eval at revisions
   # where the overlay is absent, a native attr moves — the llama.cpp
   # dotted alias — or a bespoke derivation has not landed yet).
   resolveNative = path:
@@ -130,7 +130,7 @@ let
     (map resolveNative generated.native ++ map resolveBespoke generated.bespoke);
 in
 {
-  # EXTRA sibling member only (KA-09.3). enable + packages are the §4.5
+  # EXTRA sibling member only (KA-09.3). enable + packages are the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>
   # baseline members the layer tree declares (modules/base/layer-tree.nix);
   # mkIf cfg.enable drives the install + the services below.
   options.kailash.layers.ops.categories.o-04 = {
@@ -156,7 +156,7 @@ in
     # composed; the generator + drift check own the regeneration).
     kailash.layers.ops.categories.o-04.packages = installSet;
 
-    # The §4.5 install config: nothing on PATH until the category switch
+    # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> install config: nothing on PATH until the category switch
     # is ON — opt-in by default.
     environment.systemPackages = lib.mkIf cfg.enable cfg.packages;
 

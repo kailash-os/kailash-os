@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # integration-mlflow-attack — the pairing-thesis acceptance probe pair (KA-23,
-# kailash-os#23; spec §7.2).
+# kailash-os#23; spec §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness>).
 #
-# Boots nothing and fabricates nothing on CI. The §8.2 name carries the
+# Boots nothing and fabricates nothing on CI. The §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness> name carries the
 # INTEGRATION acceptance: O-1 (the MLflow unauth lab default,
 # services.kailash.mlflow) up, the A-7 MLflow-exploit probe pair
 # (transparent, real API protocol) paired against it, the artefact
@@ -81,7 +81,7 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-# The §9 Phase-3 wording: the tracking server's /api/2.0/mlflow
+# The §8 Phase-3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base> wording: the tracking server's /api/2.0/mlflow
 # namespace is the tracking-API surface; the /api/2.0/mlflow-artifacts
 # namespace is the artifact store proxied by that server when it serves
 # the default mlflow-artifacts URI.

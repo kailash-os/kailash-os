@@ -1,4 +1,4 @@
-# VM smoke test — full-profile boot (KA-06.3, ko#98; spec §8 Phase 2).
+# VM smoke test — full-profile boot (KA-06.3, ko#98; spec §8 Phase 2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-2--layer-classic-all-10-classic-categories>).
 #
 # The kailash-full PROFILE's booted acceptance leg: the CORE floor +
 # the four shipped CLASSIC categories in one boot; the per-category

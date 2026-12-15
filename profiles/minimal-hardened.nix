@@ -1,5 +1,5 @@
-# The hardened minimal profile (KA-17.2, os#115; spec §8 Phase-5 image
-# posture, §11.2 safety posture).
+# The hardened minimal profile (KA-17.2, os#115; spec §8 Phase-5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-5--layer-attack-long-tail> image
+# posture, §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> safety posture).
 #
 # Composition: the CORE substrate floor (profiles/minimal.nix — the
 # module tree, bootable-VM floor) with the hardening posture PINNED
@@ -12,7 +12,7 @@
 #     property of the profile instead of a default a later drift could
 #     silently change.
 #
-# Everything else is inherited: the §8.3 hardening module
+# Everything else is inherited: the Phase 1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-1--baseline-nixos-host> hardening module
 # (modules/base/hardening.nix — sysctl, firewall default-deny, wheel-only
 # sudo) rides the base fold from modules/base/default.nix; safety
 # defaults, the no-auto-start audit, and secrets hygiene ride the same

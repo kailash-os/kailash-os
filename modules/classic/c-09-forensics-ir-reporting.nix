@@ -1,7 +1,7 @@
 # Layer CLASSIC — C-9 Forensics, IR & Reporting (KA-07.3, ko#101; plan
-# §4.5).
+# §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
-# The §4.5 category module shape off the KA-06.1 exemplar: the typed
+# The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module shape off the KA-06.1 exemplar: the typed
 # spine (modules/base/layer-tree.nix) owns enable/packages on
 # kailash.layers.classic.categories.c-09; this module mounts the
 # install set config-only, consuming generated/manifest-ids.json through

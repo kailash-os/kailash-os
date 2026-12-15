@@ -6,7 +6,7 @@
 # (the same rows the module files document). Consumed by BOTH the
 # vmTests legs (tests/c-01.nix etc. via tests/vm-smoke-common.nix) AND
 # the eval contract check (checks.classic-vm-smoke-contract — the
-# watched-RED leg binding the suite to the §4.5 module options), so a
+# watched-RED leg binding the suite to the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> module options), so a
 # module lane that moves a reviewed row edits HERE once and both the
 # boot suite and the watchdog pick it up.
 #

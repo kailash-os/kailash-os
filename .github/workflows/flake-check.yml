@@ -39,7 +39,7 @@ jobs:
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v23
         with:
-          # Trust the kailash cache (plan §8.4): the flake's
+          # Trust the kailash cache (spec §7.4 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#74-caching>): the flake's
           # nixConfig.extra-substituters is ignored on hosted runners
           # ("ignoring untrusted flake configuration setting"), so
           # every check run rebuilds tool derivations the cache

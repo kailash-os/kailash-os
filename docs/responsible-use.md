@@ -60,5 +60,5 @@ This file is the data source behind three render surfaces: the desktop
 MOTD, the `kailash doctor` output, and the site's Layer-ATTACK pages. The
 statement ships with the distribution, so the reminder travels with the
 tooling. The authoritative safety doctrine is
-[the specification's Chapter 9](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#chapter-9-safety-governance-licensing); the tool manifest's
+[the specification's Chapter 9](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#chapter-9--safety-governance--licensing); the tool manifest's
 `safety` field is the enforcement data.

@@ -1,14 +1,14 @@
 # Layer ATTACK — A-2 Prompt Injection & Jailbreaks (KA-13.1, ko#103;
-# spec §3.5, §3.3).
+# spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>, §2.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#23-layer-attack--offensive-ai-8-categories>).
 #
-# The §4.5 category module — the same mount as the exemplar
+# The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module — the same mount as the exemplar
 # modules/classic/c-01-information-gathering.nix and the sibling
 # a-01 module: spine-owned typed surface (enable + packages live on
 # kailash.layers.attack.categories.a-02, declared by
 # modules/base/layer-tree.nix), config-only install-set mount,
 # `mkIf enable` installs (opt-in by default).
 #
-# SAFETY (§11.2 posture; os#210 purge update 2026-10-14): every
+# SAFETY (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> posture; os#210 purge update 2026-10-14): every
 # installable row here is safety.level "requires-target" (garak,
 # promptfoo, pyrit) — target-required ATTACK rows: package-list
 # surfaces, NOT exp-gated (only `safety.level == "exp"` rows ride the
@@ -40,7 +40,7 @@ let
     .categories.a-02-prompt-injection-jailbreaks.installable;
 
   # Bare guard: the three overlay flagships bind (the overlay's attrs
-  # ARE the ids — callPackage auto-call, §5.5).
+  # ARE the ids — callPackage auto-call, §4.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#45-overlay-composition-the-packages-flakes-outputs>).
   attrFor = id: pkgs."${id}" or null;
 
   installSet = lib.filter (p: p != null) (map attrFor ids);

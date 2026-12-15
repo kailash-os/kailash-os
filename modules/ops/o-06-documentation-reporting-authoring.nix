@@ -1,9 +1,9 @@
 # Layer OPS — O-6 Documentation, Reporting & Authoring (KA-09.4, ko#113;
-# spec §2.5, §9 Phase 3). The §4.5 category module, config-only on the
-# §3.6 typed spine (modules/base/layer-tree.nix — the per-id option-decl
+# spec §2.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#25-layer-ops--platform-7-categories>, §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base>). The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module, config-only on the
+# §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> typed spine (modules/base/layer-tree.nix — the per-id option-decl
 # tree; the same mount every Wave-5/6 category module copies). The spine
 # owns enable + packages at kailash.layers.ops.categories.o-06 (the SHORT
-# manifest id — the tree keys categories by the §3.6 census ids; the
+# manifest id — the tree keys categories by the §2.6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#26-the-full-category-table-post-purge-census> census ids; the
 # module FILE keeps the manifest's long id); this module declares NOTHING
 # (no extra member) and consumes the spine members:
 #
@@ -12,7 +12,7 @@
 #              the deliverables (reports, docs, the paper) render through
 #              (quarto, pandoc, typst, mdbook, drawio, excalidraw,
 #              mermaid-cli, obsidian). Nothing installs until enabled
-#              (§4.5 opt-in by default).
+#              (§3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> opt-in by default).
 #   packages — the generated, manifest-driven install set (config-assigned
 #              below; hosts compose/append on the spine option — never
 #              redefine).
@@ -27,8 +27,8 @@
 #     list — module-status rows ship as their own systemd service modules
 #     (the service-module ledger); pwndoc-ng's manifest PRIMARY is
 #     c-09-forensics-ir-reporting with o-06 as a secondary tag, so nothing
-#     duplicates here (§4.5 cross-references resolve via secondary tags).
-#   * safety.level == "exp" rows would NEVER land here (§11.2 double-key
+#     duplicates here (§3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> cross-references resolve via secondary tags).
+#   * safety.level == "exp" rows would NEVER land here (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> double-key
 #     gate; every o-06 row is safe at this pin).
 #
 # DATA CONTRACT: same as the O-1 module (the committed emit under
@@ -83,7 +83,7 @@ let
       inherit lib;
     }).o-06-documentation-reporting-authoring;
 
-  # Resolver, §4.5: every attr path ?-guarded (green eval at revisions
+  # Resolver, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>: every attr path ?-guarded (green eval at revisions
   # where the overlay is absent or a native attr moves).
   resolveNative = path:
     if lib.attrByPath path null pkgs != null then [ (lib.getAttrFromPath path pkgs) ] else [ ];
@@ -108,7 +108,7 @@ in
     # data row and dradis the module row, both excluded by construction).
     kailash.layers.ops.categories.o-06.packages = installSet;
 
-    # The §4.5 install config: nothing on PATH until the category switch
+    # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> install config: nothing on PATH until the category switch
     # is ON — opt-in by default.
     environment.systemPackages = lib.mkIf cfg.enable cfg.packages;
   };

@@ -1,12 +1,12 @@
-# The §8.1 image generator (KA-28, kailash-os#28): one source profile eval,
+# The §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> image generator (KA-28, kailash-os#28): one source profile eval,
 # two formats (the ratified [kailash-os#132](https://github.com/kailash-os/kailash-os/issues/132)
 # decision — QEMU image PRIMARY, bootable ISO secondary), nixos-generators
-# as the spec §7.1 names (the input rides flake.nix and this module binds
+# as the spec §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> names (the input rides flake.nix and this module binds
 # it at the call site, so hosted eval never re-resolves).
 #
 # Per target: the EXACT nixos-generators composition (format module + the
 # profile module) evaluated through nixpkgs' nixosSystem with the SAME
-# overlay'd pkgs the product nixosConfigurations evaluate with (§4.5
+# overlay'd pkgs the product nixosConfigurations evaluate with (§3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>
 # binding tables read the composed overlay), then the formatAttr derivation
 # is the image artifact and `system.build.toplevel` is the evaluated
 # per-profile closure (the budget census walks it).
@@ -31,7 +31,7 @@
 #
 # The diskSize is per-target build headroom (make-disk-image fills the
 # filesystem to the closure, then the qcow2 GROWS at first boot via
-# autoResize + growPartition); the §8.1 BUDGETS are on the artifact mass,
+# autoResize + growPartition); the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> BUDGETS are on the artifact mass,
 # owned by the images-budget check leg (census + require, not this knob).
 {
   lib,
@@ -124,7 +124,7 @@ let
       # plain floor would override) — forced here.
       boot.loader.systemd-boot.enable = lib.mkForce false;
       boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
-      # The §8.1 ISO posture in the format module (profile-agnostic);
+      # The §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> ISO posture in the format module (profile-agnostic);
       # BIOS boot stays ON here (x86 default) — the arm override lives in
       # mkTarget (the ISO module itself is system-blind).
       isoImage.volumeID = lib.mkDefault "KAILASH_LIVE";
@@ -134,7 +134,7 @@ let
     };
   };
 
-  # One §8.1 target: the generator composition, the artifact derivation
+  # One §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> target: the generator composition, the artifact derivation
   # AND the evaluated per-profile toplevel (the census walk surface).
   # OPTIONAL per-target system (KA-36, kailash-os#198): x86_64-linux by
   # default (the hosted-release posture, release-images.yml); arm targets
@@ -171,7 +171,7 @@ let
 
   perTarget = lib.mapAttrs mkTarget profilesTable.targets;
 in {
-  # The artifact derivations (one per §8.1 target — `nix build` surface).
+  # The artifact derivations (one per §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> target — `nix build` surface).
   images = lib.mapAttrs (_: t: t.image) perTarget;
   # The evaluated per-profile toplevels (the census surface).
   toplevels = lib.mapAttrs (_: t: t.toplevel) perTarget;

@@ -1,7 +1,7 @@
 # Layer CLASSIC — C-10 Runtime AppSec for AI Systems (KA-07.4, ko#102;
-# spec §3.5).
+# spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
-# The fifth §4.5 category module off the KA-06.1 exemplar (same shape —
+# The fifth §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module off the KA-06.1 exemplar (same shape —
 # spine-owned typed surface, config-only install mount, mkIf enable).
 # os#210 purge re-basis (2026-10-14): the pre-purge scanner/toolkit
 # rows were phantom-upstream (claimed kailash-os or invented org

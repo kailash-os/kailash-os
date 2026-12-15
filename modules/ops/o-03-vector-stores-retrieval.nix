@@ -1,6 +1,6 @@
 # Layer OPS — O-3 Vector Stores & Retrieval (KA-09.1, ko#110).
 #
-# The §4.5 category-module shape (same contract the Wave-5 items land):
+# The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category-module shape (same contract the Wave-5 items land):
 #   options.kailash.layers.ops.categories.o-03 = {
 #     enable     — the category switch (off by default; profiles opt in);
 #     packages   — the native package list this category installs;
@@ -10,7 +10,7 @@
 #                  package, and never a bare global
 #                  virtualisation.docker/podman enable — the container
 #                  module manages the substrate at category scope; the
-#                  ko#111 Shape-3 contract, §5.4);
+#                  ko#111 Shape-3 contract, §4.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#43-bespoke-derivations--the-patterns>);
 #   };
 #   config (mkIf enable) installs the packages and stands up the services.
 #
@@ -44,7 +44,7 @@
 # The GREEN part of this file is the typed spine in
 # modules/base/layer-tree.nix: `categories` upgrades from the freeform
 # `attrsOf anything` placeholder to a typed submodule-with-freeform,
-# exactly the §4.5 contract the Wave-5/6 modules mount at. That change is
+# exactly the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> contract the Wave-5/6 modules mount at. That change is
 # this lane's GREEN; the RED stub that pinned the missing contract is
 # this module file's first landing.
 {
@@ -57,7 +57,7 @@
 let
   cfg = config.kailash.layers.ops.categories.o-03;
 
-  # The docker-wrapper contract (ko#111, §5.4 Shape 3): each backend id
+  # The docker-wrapper contract (ko#111, §4.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#43-bespoke-derivations--the-patterns> Shape 3): each backend id
   # stands up ONE virtualisation.oci-containers.backend container, image
   # pinned HERE in the module (pull at service start, never at eval —
   # eval stays sandboxed). NOT nix packages; never a bare global
@@ -78,7 +78,7 @@ let
       inherit lib;
     }).o-03-vector-stores-retrieval;
 
-  # Resolver, §4.5: every attr path ?-guarded (green eval at revisions
+  # Resolver, §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>: every attr path ?-guarded (green eval at revisions
   # where the overlay is absent or a native attr moves).
   resolveNative = path:
     if lib.attrByPath path null pkgs != null then [ (lib.getAttrFromPath path pkgs) ] else [ ];
@@ -97,7 +97,7 @@ let
 in
 
 {
-  # enable + packages are the §4.5 baseline members the layer tree
+  # enable + packages are the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> baseline members the layer tree
   # declares (modules/base/layer-tree.nix); this module declares its
   # EXTRA member only (backends — KA-09.2). mkIf cfg.enable drives the
   # install below.
@@ -112,7 +112,7 @@ in
       );
       default = [ ];
       description = ''
-        Docker-wrapper store ids to stand up (KA-09.2, ko#111 — §5.4 Shape
+        Docker-wrapper store ids to stand up (KA-09.2, ko#111 — §4.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#43-bespoke-derivations--the-patterns> Shape
         3): each id rides a virtualisation.oci-containers backend container
         on the podman substrate the container module manages — NOT a nix
         package, and never a bare global docker enable. The per-id posture
@@ -159,7 +159,7 @@ in
     # container per declared id, on the podman rootless substrate the
     # container module manages. autoStart = false: the store container is
     # DECLARED by the category and STARTED by the operator (the
-    # no-auto-start posture, §11.2 — heavy stores never listen unbidden).
+    # no-auto-start posture, §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> — heavy stores never listen unbidden).
     virtualisation.oci-containers.backend = "podman";
     virtualisation.oci-containers.containers = lib.listToAttrs (
       map

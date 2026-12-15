@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""kailash-images-budget — the §8.1 size-budget check leg's verifier.
+"""kailash-images-budget — the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> size-budget check leg's verifier.
 
 Usage:
   kailash-images-budget.py --census tests/images-census.json            # enforce
   kailash-images-budget.py --census tests/images-census.json --report-only
   kailash-images-budget.py --self-test
 
-The §8.1 matrix (images/kailash-images-table.nix) carries per-target
+The §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> matrix (images/kailash-images-table.nix) carries per-target
 budgets. This verifier enforces the TABLE against the committed census
 snapshot (tests/images-census.json): per target, mass = Σ NarSize bytes
 over the profile toplevel's derivation-level closures (the recorded
@@ -112,7 +112,7 @@ def self_test():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="KA-28 §8.1 image size-budget verifier")
+    ap = argparse.ArgumentParser(description="KA-28 §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> image size-budget verifier")
     ap.add_argument("--census", required=False, default=None)
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--self-test", action="store_true")

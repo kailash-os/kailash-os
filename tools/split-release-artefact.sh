@@ -3,7 +3,7 @@
 # artefacts (KA-33.4, kailash-os#206).
 #
 # GitHub's release-asset uploads endpoint rejects files >= 2 147 483 648
-# bytes ("size must be less than 2147483648"). Every §8.1 matrix artefact
+# bytes ("size must be less than 2147483648"). Every §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> matrix artefact
 # must still live ON the release: this tool byte-splits the artefact into
 # parts under the cap, emits a per-part checksum sheet, and reassembles —
 # byte-exact — so the reassembled file's sha256 equals the attested

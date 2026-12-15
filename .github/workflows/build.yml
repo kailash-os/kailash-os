@@ -1,6 +1,6 @@
 name: build
 
-# KA-15.1 (#88, plan §8.3/§8.10): the manifest→matrix CI pipeline.
+# KA-15.1 (#88, spec §7.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#73-the-ci-pipeline-buildyml>/§7.10 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#710-the-two-workflows-buildyml-and-releaseyml>): the manifest→matrix CI pipeline.
 #
 #   job1 manifest      — run the committed generator (tools/manifest-matrix.py)
 #                        against the PINNED packages rev (read from the committed
@@ -9,21 +9,21 @@ name: build
 #   job2 build-packages— one nix build leg per matrix entry (the packages overlay
 #                        flake carries the derivations: pkgs/ auto-call today,
 #                        manifest-driven at KA-05)
-#   job3 vm-tests      — PENDING placeholder (plan §8.2: per-category VM tests
+#   job3 vm-tests      — PENDING placeholder (spec §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness>: per-category VM tests
 #                        land with KA-06/KA-13; needs a Linux VM gate, not this
 #                        hosted-runner shape)
 #
 # Cachix: the `kailash` cache push is included COMMENTED below — the
 # CACHIX_AUTH_TOKEN secret is not configured yet (verified empty in the
 # repo's actions secrets). Uncomment both blocks once the secret lands.
-# The attic fallback (plan §8.4) documents at cache.kailash.tools when
+# The attic fallback (spec §7.4 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#74-caching>) documents at cache.kailash.tools when
 # self-hosted.
 #
 # NOTE: the `kailash` cache is LIVE and public (kailash.cachix.org;
 # public key kailash.cachix.org-1:HnASOtfS7XRjQBrH9umnPljPRjvHeJKDvwZDYXt+
 # sKM=, verified from the cachix API). CACHIX_AUTH_TOKEN is an org-level
 # secret shared by both repos; the flake's nixConfig carries the
-# substituter + key (the nixified-ai pattern, plan §8.3).
+# substituter + key (the nixified-ai pattern, spec §7.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#73-the-ci-pipeline-buildyml>).
 
 # PATH SCOPING (kailash-os#194): the build matrix compiles the taxonomy into
 # package-derivation builds — a change that cannot touch a derivation input
@@ -122,7 +122,7 @@ jobs:
           extra-conf: |
             extra-substituters = https://kailash.cachix.org
             extra-trusted-public-keys = kailash.cachix.org-1:HnASOtfS7XRjQBrH9umnPljPRjvHeJKDvwZDYXt+sKM=
-      # --- Cachix (kailash, plan §8.3) — BEFORE the build, not after: ---
+      # --- Cachix (kailash, spec §7.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#73-the-ci-pipeline-buildyml>) — BEFORE the build, not after: ---
       # --- register the substituter (pull side) + run the push daemon
       # --- (post-build hook) for everything this leg builds.
       - name: Cachix (kailash) — substituter + push daemon
@@ -148,7 +148,7 @@ jobs:
         uses: actions/checkout@v4.2.2
         with:
           persist-credentials: false
-      - name: PENDING (KA-15.1 #88, plan §8.2) — VM test harness lands with KA-06/KA-13
+      - name: PENDING (KA-15.1 #88, spec §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness>) — VM test harness lands with KA-06/KA-13
         run: |
-          echo "vm-tests: placeholder — per-category VM tests (plan §8.2) land with KA-06/KA-13"
+          echo "vm-tests: placeholder — per-category VM tests (spec §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness>) land with KA-06/KA-13"
           echo "This job exists to pin the pipeline position: manifest -> packages -> VM tests -> images."

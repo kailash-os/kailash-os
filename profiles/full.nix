@@ -15,7 +15,7 @@
 
   networking.hostName = lib.mkDefault "kailash-full";
 
-  # The shipped §4.5 category set (opt-in by default; the profile opts in).
+  # The shipped §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category set (opt-in by default; the profile opts in).
   kailash.layers.classic.categories.c-01.enable = lib.mkDefault true;
   kailash.layers.classic.categories.c-02.enable = lib.mkDefault true;
   kailash.layers.classic.categories.c-04.enable = lib.mkDefault true;

@@ -1,5 +1,5 @@
 # Layer DEFENCE — D-1 AI Runtime Defence & Guardrails (KA-24, os#24;
-# spec §3.5, §9 Phase 6). The §4.5 category module — config-only mount
+# spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>, §8 Phase 6 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-6--layer-defence>). The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module — config-only mount
 # on the typed spine (modules/base/layer-tree.nix declares enable +
 # packages at kailash.layers.defence.categories.d-01), the KA-13.1
 # exemplar shape (modules/attack/a-01-ai-recon.nix).
@@ -14,7 +14,7 @@
 # rows whose kailash-packages derivations have NOT landed — bare-guard
 # drops until their lanes land.
 #
-# SAFETY (§11.2; recorded per row from the manifest — the manifest is
+# SAFETY (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>; recorded per row from the manifest — the manifest is
 # the single home of the facts): every d-01 row is safety.level "safe"
 # at this revision; no exp-class row rides this install set (the
 # lab-mode gate owns that surface by construction).

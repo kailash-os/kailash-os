@@ -1,4 +1,4 @@
-# VM smoke test — C-4 Database Assessment (KA-06.3, ko#98; spec §8 Phase 2).
+# VM smoke test — C-4 Database Assessment (KA-06.3, ko#98; spec §8 Phase 2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-2--layer-classic-all-10-classic-categories>).
 #
 # The booted-VM acceptance leg for the c-04 category module
 # (modules/classic/c-04-database-assessment.nix): kailash-full boots,

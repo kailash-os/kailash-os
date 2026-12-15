@@ -1,4 +1,4 @@
-# VM smoke test — C-6 Reverse Engineering (KA-06.3, ko#98; spec §8 Phase 2).
+# VM smoke test — C-6 Reverse Engineering (KA-06.3, ko#98; spec §8 Phase 2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-2--layer-classic-all-10-classic-categories>).
 #
 # The booted-VM acceptance leg for the c-06 category module
 # (modules/classic/c-06-reverse-engineering.nix): kailash-full boots,

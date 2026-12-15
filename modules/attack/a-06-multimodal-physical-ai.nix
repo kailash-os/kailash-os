@@ -16,7 +16,7 @@
 #
 # BINDING TABLE: none — there is nothing to bind. The install mount
 # reads the generator ledger (empty install set by construction) and
-# stays wired for when a real row lands; the §11.2 exp-routing record
+# stays wired for when a real row lands; the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> exp-routing record
 # for this category rides the same empty ledger.
 { config, lib, pkgs, ... }:
 

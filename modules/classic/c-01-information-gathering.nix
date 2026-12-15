@@ -1,6 +1,6 @@
-# Layer CLASSIC — C-1 Information Gathering (KA-06.1, ko#96; spec §3.5).
+# Layer CLASSIC — C-1 Information Gathering (KA-06.1, ko#96; spec §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>).
 #
-# The §4.5 EXEMPLAR category module — the shape every later category
+# The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> EXEMPLAR category module — the shape every later category
 # module copies. The composition is config-only data (the KA-09.1 typed
 # spine owns the enable/packages baseline members on
 # kailash.layers.classic.categories.c-01):
@@ -14,7 +14,7 @@
 #     packages rev (probed per entry, never assumed id==attr): a
 #     non-bare attr is a NAMED entry with the pin-probe note, unknown
 #     attrs fall through to the bare `pkgs."${id}" or null` guard;
-#   * `mkIf enable` installs — opt-in by default, the §4.5 posture.
+#   * `mkIf enable` installs — opt-in by default, the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> posture.
 #
 # GREEN (this commit): the exemplar consumes the generated artifact —
 # the RED stub (installs NOTHING) is replaced by the 36-entry install
@@ -49,7 +49,7 @@ in
     # pin; the two pending bespoke derivations drop via the guard).
     kailash.layers.classic.categories.c-01.packages = installSet;
 
-    # The §4.5 install config: nothing on PATH until the category switch
+    # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> install config: nothing on PATH until the category switch
     # is ON — opt-in by default. Every row is a manifest safe-level
     # tool; exp-class rows are absent from the tree by construction
     # (the lab-mode gate owns that surface).

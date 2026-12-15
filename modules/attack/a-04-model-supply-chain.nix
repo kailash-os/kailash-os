@@ -1,11 +1,11 @@
 # Layer ATTACK — A-4 Model supply chain (KA-22, kailash-os#22; plan
-# §4.5, §9 Phase 5). The §4.5 category module — the same config-only
+# §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>, §8 Phase 5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-5--layer-attack-long-tail>). The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module — the same config-only
 # mount as the a-01/a-02 exemplars: spine-owned typed surface (enable +
 # packages live on kailash.layers.attack.categories.a-04, declared by
 # modules/base/layer-tree.nix), `mkIf enable` installs (opt-in by
 # default — nothing on PATH until the category switch is ON).
 #
-# SAFETY (§11.2 posture; os#210 purge update 2026-10-14): the pre-purge
+# SAFETY (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> posture; os#210 purge update 2026-10-14): the pre-purge
 # exp row and the four supply-chain inspector rows were phantom-upstream
 # — claimed kailash-os repos never created, removed by the os#210 audit;
 # the aspirational names live in the registry (kailash-os#210). The

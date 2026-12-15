@@ -1,27 +1,27 @@
 # services.kailash.mlflow — the MLflow tracking server (KA-08.1, ko#105;
-# spec §8 Phase 3: "mlflow reachable on :5000"; issue ko#105: "MLflow
+# spec §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base>: "mlflow reachable on :5000"; issue ko#105: "MLflow
 # reachable on :5000 in the VM").
 #
 # POSTURE (the ko#105 contract, verbatim plan clause "lab-default unauth
 # documented, not defaulted"): an MLflow tracking server on
 # services.mlflow's postgres/sqlite backends has NO authentication layer —
 # an unauthenticated, lab-only surface (the pairing-thesis target an A-7
-# MLflow-exploit probe trains against, spec §5.5 — the aspirational tool
+# MLflow-exploit probe trains against, spec §5.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops> — the aspirational tool
 # name rides the os#210 registry until built). The posture is a
 # DOCUMENTED opt-in, never a default:
 #
 #   * enable defaults FALSE — the service only runs when the operator
-#     declares it (the §11.2 no-auto-start posture; exp-class routing
-#     stays with the §11.2 gate — this module is safe-class tooling);
+#     declares it (the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> no-auto-start posture; exp-class routing
+#     stays with the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> gate — this module is safe-class tooling);
 #   * the default bind is the LOOPBACK (host = 127.0.0.1): the operator
 #     who wants the lab-exposed reachability moves to 0.0.0.0 as an
 #     EXPLICIT, reviewable configuration change (see labReachable below);
 #   * with loopback binding, Kailash's default-deny firewall
-#     (base/hardening.nix, §8.3) never sees an external surface — the
+#     (base/hardening.nix, Phase 1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-1--baseline-nixos-host>) never sees an external surface — the
 #     unauth exposure is confined to the host itself;
 #   * the lab-exposed posture is documented in the option descriptions
 #     (labReachable) — the exact configuration operators copy, with the
-#     §9 Phase-3 wording and the A-7 pairing note.
+#     §8 Phase-3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base> wording and the A-7 pairing note.
 #
 # Upstream shape probed at the pin: mlflow 3.16.1's CLI server is
 # `mlflow server` (click group mlflow/cli/__init__.py:541 — --backend-store-uri,
@@ -53,7 +53,7 @@ in
     enable = lib.mkEnableOption ''
       the MLflow tracking server (an unauthenticated lab surface on
       services.mlflow's backends — the posture is documented in
-      services.kailash.mlflow.labReachable). Default OFF — the §11.2
+      services.kailash.mlflow.labReachable). Default OFF — the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>
       no-auto-start posture: nothing listens until the operator declares
       it
     '';
@@ -94,10 +94,10 @@ in
       type = lib.types.bool;
       default = false;
       description = ''
-        THE DOCUMENTED LAB POSTURE (never defaulted — spec §8 Phase 3:
+        THE DOCUMENTED LAB POSTURE (never defaulted — spec §8 Phase 3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-3--layer-ops-platform-base>:
         "lab-default unauth documented, not defaulted"). The lab-exposed
         configuration an operator copies for the pairing-thesis lab (the
-        spec §5.5 A-7 MLflow-exploit pairing; the aspirational probe tool
+        spec §5.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops> A-7 MLflow-exploit pairing; the aspirational probe tool
         rides the os#210 registry until built):
 
             services.kailash.mlflow = {
@@ -110,7 +110,7 @@ in
         network-exposed surface (upstream's own guidance: --host 0.0.0.0
         "and configure --allowed-hosts and --cors-allowed-origins").
         Lab machines only. Never on a host with a default-route
-        interface beyond the lab segment. The production posture (§11.2
+        interface beyond the lab segment. The production posture (§9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>
         hardening appendix) keeps labReachable = false and puts an
         authenticating reverse proxy in front instead.
       '';

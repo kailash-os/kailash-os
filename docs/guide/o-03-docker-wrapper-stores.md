@@ -1,7 +1,7 @@
 # O-3 docker-wrapper stores — wrapper posture (KA-09.2)
 
 The kailash specification
-([§4.3, Shape 3](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#43-bespoke-derivations-the-patterns))
+([§4.3, Shape 3](https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#43-bespoke-derivations--the-patterns))
 defines the **docker-wrapper** packaging shape: a service that ships as an
 honest wrapper module around a container image, never as a pretence of a
 native derivation. This document records the posture of every O-3 store

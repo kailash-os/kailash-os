@@ -23,7 +23,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # optional, commented per §4.4: determinate (nix.nixosModules),
+    # optional, commented per §3.4 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#34-the-root-flake--the-input--posture-contract>: determinate (nix.nixosModules),
     # nixified-ai (GPU variants land per-package Shape 4, never global)
   };
 
@@ -335,7 +335,7 @@ open(sys.argv[2], "w", encoding="utf-8").write(chr(10).join(gen) + chr(10))
 
         # The responsible-use statement is data: profiles and gates
         # reference docs/responsible-use.md — the file must exist and carry
-        # the AU provisions the spec §9.1 names (statutes by name, never
+        # the AU provisions the spec §9.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#91-the-responsible-use-statement-framing-text-for-every-layer-attack-page> names (statutes by name, never
         # invented legal text).
         responsible-use-file = pkgs.runCommand "responsible-use-file"
           {
@@ -455,7 +455,7 @@ open(sys.argv[2], "w", encoding="utf-8").write(chr(10).join(gen) + chr(10))
         # profiles/redteam-ai.nix (sets
         # kailash.layers.ops.categories.o-04.enable = true) must evaluate
         # WITH the typed option tree present - the typed entry absorbs the
-        # profile's historical composition without a conflict (the §4.5
+        # profile's historical composition without a conflict (the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>
         # contract: same path, typed + freeform-born entries merge).
         # RED stub: fails while the typed spine is missing.
         o-04-options = pkgs.runCommand "o-04-options" { } ''
@@ -475,12 +475,12 @@ open(sys.argv[2], "w", encoding="utf-8").write(chr(10).join(gen) + chr(10))
         # O-4 services leg (KA-09.3, ko#112). RED stub → GREEN: with the
         # typed tree present but NO o-04 category module on the fold, an
         # o-04-ON host (kailash-redteam-ai — the profile opts in via the
-        # §4.5 category switch) kept services.ollama at its upstream
+        # §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category switch) kept services.ollama at its upstream
         # FALSE default — that was the watched RED. GREEN (the o-04
         # module on the ops fold): the service wiring asserts through the
         # SAME eval — ollama ON (the category switch is the opt-in), webui
         # ON (default-with-category sibling toggle), loopback binds on
-        # both (the §11.2 posture recorded at the module), the webui
+        # both (the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> posture recorded at the module), the webui
         # environment pointed at the loopback Ollama API (the ko#112
         # pairing), loadModels EMPTY (the module never auto-pulls — the
         # tiny test model is an operator step, documented in the module
@@ -507,10 +507,10 @@ open(sys.argv[2], "w", encoding="utf-8").write(chr(10).join(gen) + chr(10))
           touch $out
         '';
 
-        # ---- §4.5 OPS category modules (KA-08.1/08.2, ko#105/#106) ------
+        # ---- §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> OPS category modules (KA-08.1/08.2, ko#105/#106) ------
         #
         # Legs (eval-only, no new builds):
-        #   * o-01-options / o-02-options — the §4.5 enable defaults are
+        #   * o-01-options / o-02-options — the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> enable defaults are
         #     FALSE on the CORE substrate (opt-in-by-default verified at
         #     eval, not claimed) and the mlflow service enable defaults
         #     FALSE.
@@ -561,7 +561,7 @@ open(sys.argv[2], "w", encoding="utf-8").write(chr(10).join(gen) + chr(10))
         #     their closures never enter a CI build (no check attr).
 
         # Generator self-test: the core's asserted contracts (row
-        # selection, module/bespoke exclusion, the §11.2 exp refuse,
+        # selection, module/bespoke exclusion, the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> exp refuse,
         # determinism). RED stub: the empty emit fails the selection case.
         o-01-generator-self-test = pkgs.runCommand
           "o-01-generator-self-test"
@@ -572,9 +572,9 @@ open(sys.argv[2], "w", encoding="utf-8").write(chr(10).join(gen) + chr(10))
           touch $out
         '';
 
-        # ---- §4.5 CLASSIC category surfaces (KA-06.1/06.2, ko#96/#97) ------
+        # ---- §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> CLASSIC category surfaces (KA-06.1/06.2, ko#96/#97) ------
         #
-        # The §4.5 contract for the four Wave-5 CLASSIC categories, mounted
+        # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> contract for the four Wave-5 CLASSIC categories, mounted
         # by modules/classic/c-*.nix (the exemplar first). The exemplar
         # leg (ko#96):
         #   * run the committed generator (--self-test);
@@ -640,7 +640,7 @@ PY
           fi
           # (3) the four Wave-5 CLASSIC counts print for the record
           python3 -c "import json; d = json.load(open('emit-real.json')); c = d['categories']; print('installable counts: c-01=' + str(len(c['c-01-information-gathering']['installable'])) + ' c-02=' + str(len(c['c-02-vulnerability-analysis']['installable'])) + ' c-04=' + str(len(c['c-04-database-assessment']['installable'])) + ' c-06=' + str(len(c['c-06-reverse-engineering']['installable'])) + ' (manifest total ' + str(d['tools_total']) + ' tools)')"
-          # (4) the §4.5 exemplar host: an enabled c-01 category on the
+          # (4) the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> exemplar host: an enabled c-01 category on the
           # CORE floor must resolve a NON-EMPTY install set (RED stub:
           # the module consumes nothing yet -> empty -> the watched red).
           PKGS="${toString self.nixosConfigurations.kailash-c-01-exemplar.config.kailash.layers.classic.categories.c-01.packages}"
@@ -653,7 +653,7 @@ PY
         # ---- VM smoke contract (KA-06.3, ko#98) ----------------------------
         #
         # The eval-side watchdog binding the booted suite (vmTests,
-        # tests/c-01.nix etc.) to the §4.5 module options:
+        # tests/c-01.nix etc.) to the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> module options:
         #   * per category: the vmTests tables' PATH rows must equal the
         #     module option's install set compiled through the shared
         #     ledger (tests/vm-smoke-tables.nix pathNameForPname — the
@@ -681,7 +681,7 @@ PY
 
             # One SIDE per category, as a sorted, joined PATH-name row
             # string (diff-friendly; Nix attr iteration is name-sorted).
-            # Eval side: the §4.5 module option's install set compiled
+            # Eval side: the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> module option's install set compiled
             # through pathNameForPname (probed-at-pin id map; a pname
             # whose binding moved REDs here — the exact watched drift).
             evalSide = cat:
@@ -793,13 +793,13 @@ PY
           touch $out
         '';
 
-        # ---- §3.2 C-2 GVM/OpenVAS service module (KA-27, ko#27) -------------
+        # ---- §2.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#22-layer-classic--software-only-10-categories-141-tool-slots--the-opt-in-c-7-sdr-pack> C-2 GVM/OpenVAS service module (KA-27, ko#27) -------------
         #
         # The module-status manifest row's deliverable: the service module
         # ships the manager/redis/feed surface the c-02 category module
         # excludes. Legs (derivation-level inputs ONLY — no closure walks
         # on the 7GB arm64 runners):
-        #   * gvm-options — the opt-in posture plus the §3.2 surface:
+        #   * gvm-options — the opt-in posture plus the §2.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#22-layer-classic--software-only-10-categories-141-tool-slots--the-opt-in-c-7-sdr-pack> surface:
         #     enable defaults FALSE on the CORE substrate and NOTHING
         #     references the service surface on the gvm-OFF host (no gvmd
         #     unit, no dedicated redis server, no feed units — the
@@ -832,7 +832,7 @@ PY
             || { echo "kailash-gvm-feed.service must NOT exist on the gvm-OFF host"; exit 1; }
           test "${lib.boolToString (self.nixosConfigurations.kailash-minimal.config.systemd.units ? "kailash-gvm-feed.timer")}" = "false" \
             || { echo "kailash-gvm-feed.timer must NOT exist on the gvm-OFF host"; exit 1; }
-          echo "--- gvm-ON (kailash-gvm-enabled): the dedicated §3.2 redis server composes"
+          echo "--- gvm-ON (kailash-gvm-enabled): the dedicated §2.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#22-layer-classic--software-only-10-categories-141-tool-slots--the-opt-in-c-7-sdr-pack> redis server composes"
           test "${toString (self.nixosConfigurations.kailash-gvm-enabled.config.services.redis.servers.kailash-gvm.enable or false)}" = "1" \
             || { echo "the gvm-ON host must compose services.redis.servers.kailash-gvm (enable=true)"; exit 1; }
           test "${lib.boolToString (self.nixosConfigurations.kailash-gvm-enabled.config.systemd.units ? "redis-kailash-gvm.service")}" = "true" \
@@ -882,10 +882,10 @@ PY
 
         # ---- C-3 Web Application Assessment (KA-07.1, ko#99) ----------------
         #
-        # The §4.5 category module for the tenth CLASSIC manifest category,
+        # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category module for the tenth CLASSIC manifest category,
         # mounted by modules/classic/c-03-web-application-assessment.nix on
         # the same spine the exemplar defined. The leg:
-        #   * asserts the spine's §4.5 posture on THIS category: c-03
+        #   * asserts the spine's §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> posture on THIS category: c-03
         #     enable defaults FALSE on the CORE substrate (nothing on PATH
         #     until the category switch is on — opt-in by default);
         #   * the composition host (kailash-c-03-composition: the CORE
@@ -995,7 +995,7 @@ PY
         # ---- C-10 Runtime AppSec for AI (KA-07.4, ko#102) -----------------
         #
         # Same-shape leg off the O-1 options pattern: (1) the c-10 switch
-        # defaults FALSE on the CORE substrate (opt-in posture, the §4.5
+        # defaults FALSE on the CORE substrate (opt-in posture, the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>
         # floor's nothing-enabled invariant); (2) the composition host —
         # c-10 ENABLED on kailash-minimal — resolves a NON-EMPTY install
         # set with the PRIMARY flagship mitmproxy present.
@@ -1058,7 +1058,7 @@ PY
 
         # ---- C-8 + C-9 typed surfaces (KA-07.3, ko#101) --------------------
         #
-        # Same-shape §4.5 legs off the four-CLASSIC gates:
+        # Same-shape §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> legs off the four-CLASSIC gates:
         #   * c-08-options — enabled composition NON-EMPTY (RED stub: the
         #     module mounts nothing → "installs NOTHING"), metasploit
         #     PRESENT once the binding table binds (pkgs.metasploit
@@ -1088,7 +1088,7 @@ PY
                 *) echo "c-08 install set missing $expected"; exit 1 ;;
               esac
             done
-            # Software-only exclusion (§3.7/§4.5): the arsenal rows never
+            # Software-only exclusion (§2.7 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#27-deliberate-exclusions>/§3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>): the arsenal rows never
             # reach the install set — the manifest ledger never had them
             # and the binding table cannot invent them.
             for banned in impacket mimikatz crackmapexec covenant empire bloodhound; do
@@ -1129,11 +1129,11 @@ PY
             touch $out
           '';
 
-        # ---- O-3 docker-wrapper stores (KA-09.2, ko#111, §5.4 Shape 3) -----
+        # ---- O-3 docker-wrapper stores (KA-09.2, ko#111, §4.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#43-bespoke-derivations--the-patterns> Shape 3) -----
         #
         # Each declared backend id stands up ONE oci-containers container
         # (podman substrate), image pinned in the module, autoStart false
-        # (the operator starts heavy stores; no-auto-start posture §11.2).
+        # (the operator starts heavy stores; no-auto-start posture §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>).
         # The posture is DOCUMENTED per store (the acceptance clause):
         # docs/guide/o-03-docker-wrapper-stores.md carries image, port and
         # wrapper-class lines per id, and the check cross-asserts the
@@ -1192,7 +1192,7 @@ PY
             touch $out
           '';
 
-        # ---- §4.5 ATTACK category modules (KA-13.1, ko#103) ----------------
+        # ---- §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> ATTACK category modules (KA-13.1, ko#103) ----------------
         #
         # The A-1/A-2 legs, the same shape as the c-01-exemplar / O-x legs:
         # eval-only, no new builds. RED→GREEN chain (watched in CI):
@@ -1295,7 +1295,7 @@ PY
 
         # ---- DEFENCE legs (KA-24, kailash-os#24) ------------------------------
         #
-        # The §4.5 DEFENCE category modules (D-1…D-7) land with this item.
+        # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> DEFENCE category modules (D-1…D-7) land with this item.
         # RED stub (watched RED): the modules/defence fold is EMPTY at this
         # commit — the fixture hosts and the packages-surface proofs below
         # THROW at evaluation with their named messages while every older
@@ -1316,7 +1316,7 @@ PY
         #     python3Packages.model-signing, the probe-receipt row);
         #   * the all-categories fixture (d-01…d-07 ON simultaneously)
         #     evaluates through the same spine — the seven config-only
-        #     mounts MERGE (the §4.5 tree contract) and its d-04 surface
+        #     mounts MERGE (the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> tree contract) and its d-04 surface
         #     carries cosign;
         #   * the empty-surface categories (d-01, d-02, d-05, d-06, d-07 —
         #     every installable row overlay-pending at this pin, the
@@ -1533,14 +1533,14 @@ PY
 
         # ---- KA-25 O-7 legs (os#25) ---------------------------------------
         #
-        # The §4.5 eval-proof leg (the o-05 shape) over the O-7 category
+        # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> eval-proof leg (the o-05 shape) over the O-7 category
         # mount + the grants posture. RED→GREEN chain (this lane, both
         # watched):
         #
         #   o-07-options — the category module wired on the typed spine:
         #     * the install set carries mcp-inspector (the ONE safe row;
         #       the five exp faces route through the gate — their NAMES
-        #       must NOT appear in the §4.5 packages list);
+        #       must NOT appear in the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> packages list);
         #   o-07-exp-gate-routing — exp faces ride kailash.safety (the
         #     gate owns exp delivery; the category enable feeds
         #     kailash.safety.extraTools ONLY with the category ON — the
@@ -1571,12 +1571,12 @@ PY
               (require (lib.elem "mcp-inspector" o7PkgNames)
                 "o-07-options: install set missing mcp-inspector (the ONE safe O-7 row; KA-25 GREEN)")
               (require (!(lib.elem "hexstrike-ai" o7PkgNames))
-                "o-07-options: hexstrike-ai (safety.level exp) MUST NOT ride the §4.5 packages list — the §11.2 gate owns exp routing")
+                "o-07-options: hexstrike-ai (safety.level exp) MUST NOT ride the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> packages list — the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> gate owns exp routing")
               (require (!(lib.elem "kailash-mcp" o7PkgNames))
-                "o-07-options: kailash-mcp (exp) MUST NOT ride the §4.5 packages list — kailash.safety.extraTools wraps it")
+                "o-07-options: kailash-mcp (exp) MUST NOT ride the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> packages list — kailash.safety.extraTools wraps it")
               # The gate routing: the O-7-enabled host feeds the landed
               # exp faces into the safety extraTools (the wrapped forms
-              # install; the §11.2 double-key stays in front).
+              # install; the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> double-key stays in front).
               (require (let
                 wrapped = map (p: p.pname or (builtins.parseDrvName p.name).name)
                   o7Host.config.kailash.safety.extraTools;
@@ -1793,10 +1793,10 @@ PY
               || { echo "o-05-platform-acceptance: webui must stay OFF on the acceptance fixture"; exit 1; }
             echo "--- KA-23: the a-07 pairing category is ON, its install set EMPTY by construction"
             test "${lib.boolToString accHost.config.kailash.layers.attack.categories.a-07.enable}" = "true" \
-              || { echo "o-05-platform-acceptance: the acceptance fixture must carry the a-07 pairing category ON (the §6.5 pair — KA-23)"; exit 1; }
+              || { echo "o-05-platform-acceptance: the acceptance fixture must carry the a-07 pairing category ON (the §5.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops> pair — KA-23)"; exit 1; }
             ACC_A7_NAMES="${lib.concatStringsSep " " (map (p: p.pname or (builtins.parseDrvName p.name).name) accHost.config.kailash.layers.attack.categories.a-07.packages)}"
             test -z "$ACC_A7_NAMES" \
-              || { echo "o-05-platform-acceptance: the a-07 install set is NOT empty on the acceptance fixture (the §11.2 gate owns exp routing — KA-23)"; exit 1; }
+              || { echo "o-05-platform-acceptance: the a-07 install set is NOT empty on the acceptance fixture (the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> gate owns exp routing — KA-23)"; exit 1; }
             echo "o-05-platform-acceptance: OK (lab posture pinned: 0.0.0.0 binds, loadModels qwen2.5:0.5b, labReachable, webui off, a-07 pairing with an empty install set)"
             touch $out
           '';
@@ -1828,7 +1828,7 @@ PY
           # generator no longer refuses; this leg pins the BYTE-PARITY
           # of the committed emit + the ledger shape (the pre-purge
           # refuse-leg is retired WITH the rows it guarded — the
-          # §11.2 contract re-arms automatically the day an exp row
+          # §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> contract re-arms automatically the day an exp row
           # re-enters, because an exp carry flips the generator back to
           # refusal and this byte-parity would red on the shape change).
           python3 ${./tools/gen-category-packages.py} \
@@ -1864,9 +1864,9 @@ PY
           touch $out
         '';
 
-        # ---- integration-mlflow-attack legs (KA-23, kailash-os#23; §8.2) ---
+        # ---- integration-mlflow-attack legs (KA-23, kailash-os#23; §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness>) ---
         #
-        # The §8.2 integration acceptance: O-1 (the MLflow unauth lab
+        # The §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness> integration acceptance: O-1 (the MLflow unauth lab
         # surface, services.kailash.mlflow) + the A-7 MLflow-exploit
         # probe pair → asserted artefact listing — the pairing thesis
         # executed (the aspirational tool name rides the os#210
@@ -1881,7 +1881,7 @@ PY
         #
         #   * integration-mlflow-attack-wiring — the eval-leg: the a-07
         #     pairing category ON on the acceptance host, its install set
-        #     EMPTY by construction (the §11.2 gate owns exp routing),
+        #     EMPTY by construction (the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> gate owns exp routing),
         #     the a-07 ledger EMPTY post-os#210 (the exp rows were
         #     phantom-upstream, removed — the pairing runs the REAL
         #     protocol transparently), and the
@@ -1913,7 +1913,7 @@ PY
               (require (a7Ledger.exp == [ ])
                 "integration-mlflow-attack-wiring: the a-07 exp ledger is non-empty post-os#210 — every phantom row was removed (kailash-os#210); the probe pair runs the real protocol transparently")
               (require (accA7 == [ ])
-                "integration-mlflow-attack-wiring: the a-07 pairing installed exp tooling on the acceptance host — the §11.2 gate owns exp routing (KA-23)")
+                "integration-mlflow-attack-wiring: the a-07 pairing installed exp tooling on the acceptance host — the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> gate owns exp routing (KA-23)")
               (require (accHost.config.services.kailash.mlflow.enable)
                 "integration-mlflow-attack-wiring: services.kailash.mlflow is not ON on the acceptance fixture (the O-1 pairing target) — KA-23")
               (require (accHost.config.services.kailash.mlflow.labReachable)
@@ -1939,7 +1939,7 @@ PY
             || { echo "the tracking probe lost its method flag"; exit 1; }
           grep -q "MLFLOW_BYPASS_LIST" ${./tools/vm-integration-mlflow-attack.sh} \
             || { echo "the bypass probe lost its listing marker"; exit 1; }
-          echo "integration-mlflow-attack-probe-script: OK (the §8.2 pair parses; markers present)"
+          echo "integration-mlflow-attack-probe-script: OK (the §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness> pair parses; markers present)"
           touch $out
         '';
 
@@ -1955,7 +1955,7 @@ PY
         # ---- per-category devShells (KA-09.4: `nix develop .#<category>`) -----
         #
         # ONE shell per SHIPPED category: the category enabled on the CORE
-        # minimal floor (extendModules — the §4.5 typed spine is the only
+        # minimal floor (extendModules — the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> typed spine is the only
         # wiring) and the composed install set AS the shell packages.
         # Shipped = the categories whose modules carry install sets on
         # master: the four Wave-5 CLASSIC (c-01, c-02, c-04, c-06) + the OPS
@@ -2024,7 +2024,7 @@ PY
               touch $out
             '';
 
-        # Leg 2 (composition, eval-only): the §4.5 sibling composition
+        # Leg 2 (composition, eval-only): the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> sibling composition
         # option `packs.enable` defaults FALSE on the CORE floor (the
         # licences-uncertain research corpora never ride a default
         # profile — the manifest banner's data-pack rule), and a synthetic
@@ -2081,7 +2081,7 @@ PY
         # reads of the SAME pinned manifest must agree, and the
         # packaged CLI's `kailash search` must surface the row from the
         # secondary id (the pinned CLI source from the flake input, the
-        # §7.3 env bake pointed at the pinned manifest):
+        # §6.3 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#63-the-manifest-baked-path-the-drift-killer> env bake pointed at the pinned manifest):
         #   * PyYAML read: exactly one trufflehog row, primary
         #     a-01-ai-recon, secondary_categories carries
         #     c-08-exploitation-post-exploitation;
@@ -2126,7 +2126,7 @@ PY
           touch $out
         '';
 
-        # ---- §4.5 ATTACK long tail (KA-22, ko#22): A-3 + A-4 legs ------------
+        # ---- §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> ATTACK long tail (KA-22, ko#22): A-3 + A-4 legs ------------
         #
         # RED stub (watched RED, the KA-08.3/KA-13.1 pattern): the a-03 /
         # a-04 category modules have NOT landed — the typed spine's
@@ -2145,10 +2145,10 @@ PY
         # the manifest; registry: kailash-os#210.
         #   * a-03 (5 rows, all bespoke, derivations LANDED — pk#55):
         #     mcpoison rides the ledger's `exp` key — NEVER installable
-        #     (the §11.2 double-key gate owns exp routing; its overlay
+        #     (the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> double-key gate owns exp routing; its overlay
         #     derivation is pending); the four installable rows bind
         #     their landed overlay derivations. mcp-inspector — the
-        #     §3.1 attack-chain primary — is an o-07 row (this category
+        #     §2.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#21-design-rationale-why-core--four-named-tool-layers-not-1-flat-list> attack-chain primary — is an o-07 row (this category
         #     carries it as a SECONDARY): it composes through the OPS
         #     surface, never here.
         #   * a-04 (3 rows, none data, none exp): modelscan NATIVE
@@ -2177,7 +2177,7 @@ PY
               (require (a3PkgNames == [ "mcp-scan" "mcp-guardian" "mcp-remote" "agentdojo" ])
                 "a-03-options: the a-03 install set drifted from the landed overlay set at a3cf74e (mcp-scan, mcp-guardian, mcp-remote, agentdojo — pk#55 merged)")
               (require (!(lib.elem "mcpoison" a3PkgNames))
-                "a-03-options: the safety:exp row mcpoison reached the a-03 package list — the §11.2 gate owns that surface (KA-22)")
+                "a-03-options: the safety:exp row mcpoison reached the a-03 package list — the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> gate owns that surface (KA-22)")
               (require (a3Ledger.excluded == [ ])
                 "a-03-options: the a-03 excluded ledger is non-empty post-os#210 — every phantom row was removed; a reappearing data row must come through the os#210 rebuild contract")
             ];
@@ -2373,7 +2373,7 @@ PY
               echo "a-08-options: ${toString (lib.length _evalProofs)} eval proofs passed [${toString _evalProofs}]"
               touch $out
             '';
-    # ---- The §8.1 image-matrix eval legs (KA-28, ko#28) ----------------
+    # ---- The §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> image-matrix eval legs (KA-28, ko#28) ----------------
         #
         # images-census: the eval-side census gate, REQUIRE/THROW at EVAL
         # time (the runCommand renders only after both assertions hold —
@@ -2383,7 +2383,7 @@ PY
         # EQUAL to the committed snapshot (tests/images-census.json) — a
         # manifest merge or a pin bump that moves the closures throws at
         # eval until scripts/gen-image-census.sh regenerates the snapshot
-        # in the same cycle. Also requires the §8.1 exclusions per target:
+        # in the same cycle. Also requires the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> exclusions per target:
         # the heavy tokens (seclists / gnuradio / gqrx / hackrf / sox /
         # librosa / texlive) and the opt-in pack rows (kailash-data.*,
         # sdr-tools, wordlists-mega) must NEVER appear in a default image
@@ -2432,7 +2432,7 @@ PY
             proofs = x86Proofs ++ armProofs;
           in
           assert (lib.length x86Proofs == 8
-            || throw "images-census: expected 8 §8.1 x86_64 targets, live walker produced ${toString (lib.length x86Proofs)}");
+            || throw "images-census: expected 8 §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> x86_64 targets, live walker produced ${toString (lib.length x86Proofs)}");
           pkgs.runCommand "images-census"
             { } ''
             # The eval-side assertions above ran BEFORE this derivation
@@ -2444,7 +2444,7 @@ PY
             touch $out
           '';
 
-        # images-budget-selftest: the §8.1 verifier's own proof — the
+        # images-budget-selftest: the §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> verifier's own proof — the
         # breach + PACK-LEAK + clean cases driven through the SAME
         # enforcement unit the release-lane mass legs call (the mass
         # legs run the verifier against closureInfo-produced census
@@ -2507,10 +2507,10 @@ PY
         #   * kailash-data-defaults-false — the defaults posture BOTH
         #     directions: both options default FALSE on the CORE floor
         #     and the FULL profile; NO pack name leaks onto either
-        #     host's PATH (spec §7.1 "excluded from every default ISO
+        #     host's PATH (spec §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> "excluded from every default ISO
         #     by construction").
         #   * kailash-data-compose — the opt-in mounts: fixture hosts
-        #     with the flips ON carry the packs on PATH (the §3.2 C-5
+        #     with the flips ON carry the packs on PATH (the §2.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#22-layer-classic--software-only-10-categories-141-tool-slots--the-opt-in-c-7-sdr-pack> C-5
         #     "default toggle" decision: a per-host operator flip, not
         #     a profile change). Watched-RED: at the pre-bump packages
         #     pin the pw-packs attr is absent from the composed set →
@@ -2527,7 +2527,7 @@ PY
           { nativeBuildInputs = [ pkgs.bash ]; } ''
           MIN_WM="${lib.boolToString self.nixosConfigurations.kailash-minimal.config.kailash.data.wordlistsMega}"
           test "$MIN_WM" = "false" \
-            || { echo "kailash.data.wordlistsMega must default FALSE on the CORE floor (§8.1: wordlist packs excluded from every default profile by construction)"; exit 1; }
+            || { echo "kailash.data.wordlistsMega must default FALSE on the CORE floor (§7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix>: wordlist packs excluded from every default profile by construction)"; exit 1; }
           MIN_PW="${lib.boolToString self.nixosConfigurations.kailash-minimal.config.kailash.data.pwPacks}"
           test "$MIN_PW" = "false" \
             || { echo "kailash.data.pwPacks must default FALSE on the CORE floor"; exit 1; }
@@ -2617,7 +2617,7 @@ PY
         ];
       };
 
-      # The §4.5 EXEMPLAR host (KA-06.1, ko#96): the CORE floor with C-1
+      # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> EXEMPLAR host (KA-06.1, ko#96): the CORE floor with C-1
       # Information Gathering enabled. RED stub: the c-01 module
       # consumes nothing yet (the manifest-generated install set is not
       # wired), so the host carries an EMPTY c-01 install set and the
@@ -2694,7 +2694,7 @@ PY
         ];
       };
       # The FULL profile host (KA-06.2, ko#97): the CORE floor + the four
-      # shipped CLASSIC categories (c-01, c-02, c-04, c-06) — the §4.5
+      # shipped CLASSIC categories (c-01, c-02, c-04, c-06) — the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract>
       # composition profile. Eval-gated (the classic-four-eval check
       # asserts the categories' install sets resolve and the flagship
       # tools reach the composed PATH); remaining categories join the
@@ -2736,7 +2736,7 @@ PY
 
       # Hardened minimal profile (KA-17.2, os#115): the CORE substrate
       # floor with the hardening posture pinned — labMode OFF explicitly;
-      # the §8.3 hardening module (sysctl, firewall default-deny,
+      # the Phase 1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#phase-1--baseline-nixos-host> hardening module (sysctl, firewall default-deny,
       # wheel-only sudo) rides the base fold. Zero categories, like
       # minimal — the named, reviewable not-a-lab-host posture.
       nixosConfigurations.kailash-minimal-hardened = nixpkgs.lib.nixosSystem {
@@ -2744,7 +2744,7 @@ PY
         modules = [ ./profiles/minimal-hardened.nix ];
       };
 
-      # The §4.5 category-install fixtures for the KA-07.3 pair (ko#101):
+      # The §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category-install fixtures for the KA-07.3 pair (ko#101):
       # synthetic hosts with the C-8 / C-9 category ENABLED — the
       # c-08-options / c-09-options legs ride them. NOT product profiles.
       nixosConfigurations.kailash-c-08-enabled = nixpkgs.lib.nixosSystem {
@@ -2769,7 +2769,7 @@ PY
         ];
       };
 
-      # §4.5 category-install fixture (KA-08.1, ko#105): a synthetic host
+      # §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category-install fixture (KA-08.1, ko#105): a synthetic host
       # with the O-1 category ENABLED — proves "enabling a test host
       # installs without breaking eval". NOT a product profile; the
       # fixture pattern the safety legs use.
@@ -2852,8 +2852,8 @@ PY
       # labReachable (the module's documented 0.0.0.0 lab bind). Pinned
       # at eval by the o-05-platform-acceptance leg. NOT a product
       # profile. KA-23: the fixture ALSO flips the a-07 pairing category
-      # (the §6.5 pair — the A-7 ledger rides the eval legs; the exp
-      # surface stays OFF PATH by construction, §11.2).
+      # (the §5.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#55-the-pairing-thesis-why-a-7-ships-attack-tools-whose-targets-ship-in-ops> pair — the A-7 ledger rides the eval legs; the exp
+      # surface stays OFF PATH by construction, §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>).
       nixosConfigurations.kailash-platform-acceptance = nixpkgs.lib.nixosSystem {
         inherit system pkgs;
         modules = [
@@ -2867,7 +2867,7 @@ PY
         ];
       };
 
-      # §4.5 category-install fixtures (KA-13.1, ko#103): synthetic hosts
+      # §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category-install fixtures (KA-13.1, ko#103): synthetic hosts
       # with an ATTACK category ENABLED — prove "enabling a test host
       # installs without breaking eval" for A-1 and A-2 (the same not-a-
       # product-profile pattern the kailash-o-01-enabled fixture owns).
@@ -2893,7 +2893,7 @@ PY
         ];
       };
 
-      # §4.5 DEFENCE category-install fixtures (KA-24, os#24): synthetic
+      # §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> DEFENCE category-install fixtures (KA-24, os#24): synthetic
       # hosts with DEFENCE categories ENABLED — prove "enabling a test
       # host installs without breaking eval" for the two categories whose
       # install surfaces bind at the pin (d-03, d-04) and the
@@ -2912,10 +2912,10 @@ PY
         ];
       };
 
-      # §4.5 category-install fixtures (KA-22, ko#22): synthetic hosts with
+      # §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category-install fixtures (KA-22, ko#22): synthetic hosts with
       # an ATTACK long-tail category ENABLED — the same not-a-product-
       # profile pattern the kailash-a-01/02-enabled fixtures own (the A-3
-      # host carries exp-class manifest rows: the §11.2 routing keeps them
+      # host carries exp-class manifest rows: the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix> routing keeps them
       # OFF the package list entirely — the check leg rides the eval
       # tripwire below; no labMode flip is involved in the fixture).
       nixosConfigurations.kailash-a-03-enabled = nixpkgs.lib.nixosSystem {
@@ -2964,10 +2964,10 @@ PY
         ];
       };
 
-      # §4.5 category-install fixtures (KA-23, kailash-os#23): the A-5 /
+      # §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> category-install fixtures (KA-23, kailash-os#23): the A-5 /
       # A-6 / A-7 / A-8 hosts — the same not-a-product-profile pattern
       # the kailash-a-03/04-enabled fixtures own. The a-07 host carries
-      # the category's ALL-EXP posture (nothing to install — the §11.2
+      # the category's ALL-EXP posture (nothing to install — the §9.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#92-safety-defaults-module-basesafety-defaultsnix>
       # gate owns the surface); the a-05/a-06/a-08 sets are the
       # derivation-pending drops at this pin (named in the modules).
       nixosConfigurations.kailash-a-05-enabled = nixpkgs.lib.nixosSystem {
@@ -3018,14 +3018,14 @@ PY
       # devShells per category landed with KA-09.4 (ko#113); the images wave
       # lands here.
 
-      # ---- The §8.1 image matrix + size budgets (KA-28, ko#28) ------------
+      # ---- The §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> image matrix + size budgets (KA-28, ko#28) ------------
       #
       # One GENERATOR (images/generator.nix): each shipped profile evals once
       # through nixos-generators' format module and splits into the TWO shapes
       # the ratified deliverable-shape decision (ko#132) ships — the QEMU qcow2
       # (PRIMARY, drives KA-32's golden-image gate + KA-43's boot polish) and
       # the bootable ISO (SECONDARY, bare-metal evaluation). The budget table
-      # (images/kailash-images-table.nix) carries the spec §7.1 budgets, the
+      # (images/kailash-images-table.nix) carries the spec §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> budgets, the
       # committed census snapshot (tests/images-census.json) the
       # derivation-level closure evidence, scripts/gen-image-census.sh the
       # regeneration cycle, tools/kailash-images-budget.py the verifier.
@@ -3053,7 +3053,7 @@ PY
             nixos-generators = inputs.nixos-generators;
           };
         in
-        # The §8.1 image artifacts, FLATTENED into packages (each target's
+        # The §7.1 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#71-the-image-matrix> image artifacts, FLATTENED into packages (each target's
         # ref = `kailash-images-<format>-<profile>` — the table carries the
         # refs; `nix build .#<ref>` per target). NOTE: each ref key here
         # resolves to ONE derivation (the image artifact); the toplevels
@@ -3080,7 +3080,7 @@ PY
       #
       # ONE shell per SHIPPED category (a category with an install-set
       # module on master): the category's INSTALL SET as the shell
-      # packages — read through the §4.5 typed spine itself (extendModules
+      # packages — read through the §3.5 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#35-the-category-module-contract> typed spine itself (extendModules
       # of the CORE minimal floor with the category enable, then the
       # category's own `packages` option, never the host's whole
       # systemPackages — the shell carries the category, mkShell adds the
@@ -3167,7 +3167,7 @@ PY
             (id: _: self.nixosConfigurations.kailash-full.config.kailash.layers.classic.categories.${id}.packages)
             { c-01 = null; c-02 = null; c-04 = null; c-06 = null; };
         };
-        # The §8.2 integration test (KA-23, kailash-os#23): the platform
+        # The §7.2 <https://github.com/kailash-os/kailash-os/blob/master/docs/spec.md#72-the-vm-test-harness> integration test (KA-23, kailash-os#23): the platform
         # profile boots and the MLflow-attack probe pair executes THE
         # PAIRING THESIS in-guest (the tracked artefact listing,
         # asserted). Hosted CI evals this leg, never boots it (the
